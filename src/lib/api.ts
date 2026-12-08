@@ -1,0 +1,139 @@
+/**
+ * Data layer for the public booking flow, backed by the Turnea API.
+ * Every call is clinic-scoped by slug, which is what the public URL uses.
+ */
+
+import { apiFetch } from './apiClient';
+import type {
+  AdminAppointment,
+  AdminDoctor,
+  AdminOverview,
+  AdminService,
+  AppointmentStatus,
+  BookingConfirmation,
+  PublicClinic,
+  PublicDoctor,
+  PublicService,
+  Session,
+  Slot,
+} from './types';
+import type { LoginInput, PublicBookingInput } from '../shared/schemas';
+
+function clinicPath(slug: string, suffix = ''): string {
+  return `/api/v1/public/clinics/${encodeURIComponent(slug)}${suffix}`;
+}
+
+export function fetchPublicClinic(slug: string): Promise<PublicClinic> {
+  return apiFetch<PublicClinic>(clinicPath(slug));
+}
+
+export function fetchServices(slug: string): Promise<PublicService[]> {
+  return apiFetch<PublicService[]>(clinicPath(slug, '/services'));
+}
+
+export function fetchDoctors(slug: string): Promise<PublicDoctor[]> {
+  return apiFetch<PublicDoctor[]>(clinicPath(slug, '/doctors'));
+}
+
+export interface FetchSlotsParams {
+  slug: string;
+  doctorId: string;
+  serviceId: string;
+  /** YYYY-MM-DD in clinic local time. */
+  date: string;
+}
+
+export function fetchSlots(params: FetchSlotsParams): Promise<Slot[]> {
+  const query = new URLSearchParams({
+    doctorId: params.doctorId,
+    serviceId: params.serviceId,
+    date: params.date,
+  });
+  return apiFetch<Slot[]>(clinicPath(params.slug, `/slots?${query.toString()}`));
+}
+
+export interface CreateBookingResponse extends BookingConfirmation {
+  startsAt: string;
+  serviceName: string;
+  doctorName: string;
+  clinicName: string;
+}
+
+export function createPublicBooking(
+  slug: string,
+  input: PublicBookingInput,
+): Promise<CreateBookingResponse> {
+  return apiFetch<CreateBookingResponse>(clinicPath(slug, '/bookings'), {
+    method: 'POST',
+    body: JSON.stringify({
+      ...input,
+      startsAt: input.startsAt.toISOString(),
+    }),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Staff session
+// ---------------------------------------------------------------------------
+
+export function login(input: LoginInput): Promise<Session> {
+  return apiFetch<Session>('/api/v1/auth/login', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export function logout(): Promise<void> {
+  return apiFetch<void>('/api/v1/auth/logout', { method: 'POST' });
+}
+
+export function fetchSession(): Promise<Session> {
+  return apiFetch<Session>('/api/v1/auth/me');
+}
+
+// ---------------------------------------------------------------------------
+// Admin panel
+// ---------------------------------------------------------------------------
+
+export function fetchOverview(): Promise<AdminOverview> {
+  return apiFetch<AdminOverview>('/api/v1/admin/overview');
+}
+
+export interface AdminAppointmentsParams {
+  from?: string;
+  to?: string;
+  status?: AppointmentStatus;
+}
+
+export function fetchAdminAppointments(
+  params: AdminAppointmentsParams = {},
+): Promise<AdminAppointment[]> {
+  const query = new URLSearchParams();
+  if (params.from) query.set('from', params.from);
+  if (params.to) query.set('to', params.to);
+  if (params.status) query.set('status', params.status);
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  return apiFetch<AdminAppointment[]>(`/api/v1/admin/appointments${suffix}`);
+}
+
+export function updateAppointmentStatus(
+  id: string,
+  status: AppointmentStatus,
+  cancelReason?: string,
+): Promise<AdminAppointment> {
+  return apiFetch<AdminAppointment>(
+    `/api/v1/admin/appointments/${encodeURIComponent(id)}/status`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ status, cancelReason }),
+    },
+  );
+}
+
+export function fetchAdminDoctors(): Promise<AdminDoctor[]> {
+  return apiFetch<AdminDoctor[]>('/api/v1/admin/doctors');
+}
+
+export function fetchAdminServices(): Promise<AdminService[]> {
+  return apiFetch<AdminService[]>('/api/v1/admin/services');
+}

@@ -6,22 +6,36 @@
 
 @layer base {
   :root {
-    --color-primary: #0891b2;
-    --color-on-primary: #ffffff;
-    --color-secondary: #22d3ee;
-    --color-on-secondary: #0f172a;
-    --color-accent: #059669;
-    --color-on-accent: #ffffff;
-    --color-background: #ecfeff;
-    --color-foreground: #164e63;
-    --color-card: #ffffff;
-    --color-card-foreground: #164e63;
-    --color-muted: #e8f1f6;
-    --color-muted-foreground: #475569;
-    --color-border: #a5f3fc;
-    --color-destructive: #dc2626;
-    --color-on-destructive: #ffffff;
-    --color-ring: #0891b2;
+    /* Colors are stored as RGB channels so Tailwind opacity modifiers work. */
+    --color-primary: 14 116 144; /* #0E7490 */
+    --color-primary-hover: 21 94 117; /* #155E75 */
+    --color-primary-soft: 230 242 245; /* #E6F2F5 */
+    --color-on-primary: 255 255 255;
+
+    --color-secondary: 165 243 252; /* #A5F3FC */
+    --color-on-secondary: 8 51 68; /* #083344 */
+
+    --color-accent: 4 120 87; /* #047857 */
+    --color-accent-hover: 6 95 70; /* #065F46 */
+    --color-accent-soft: 236 247 243; /* #ECF7F3 */
+    --color-on-accent: 255 255 255;
+
+    --color-background: 246 250 251; /* #F6FAFB */
+    --color-foreground: 15 46 58; /* #0F2E3A */
+    --color-card: 255 255 255;
+    --color-card-foreground: 15 46 58;
+    --color-muted: 237 244 246; /* #EDF4F6 */
+    --color-muted-foreground: 74 100 112; /* #4A6470 */
+    --color-border: 213 229 234; /* #D5E5EA */
+    --color-destructive: 185 28 28; /* #B91C1C */
+    --color-on-destructive: 255 255 255;
+    --color-ring: 14 116 144;
+
+    /* Soft, low-contrast depth instead of hard drop shadows. */
+    --shadow-card: 0 1px 2px rgb(15 46 58 / 0.04),
+      0 10px 28px -14px rgb(15 46 58 / 0.16);
+    --shadow-card-hover: 0 2px 4px rgb(15 46 58 / 0.05),
+      0 20px 40px -18px rgb(15 46 58 / 0.22);
   }
 
   html {
@@ -29,11 +43,36 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(
+        64rem 42rem at 100% -12%,
+        rgb(165 243 252 / 0.22),
+        transparent 62%
+      ),
+      radial-gradient(
+        52rem 40rem at -12% 108%,
+        rgb(4 120 87 / 0.06),
+        transparent 60%
+      );
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-primary) / 0.18);
+    color: rgb(var(--color-foreground));
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid rgb(var(--color-ring));
     outline-offset: 2px;
   }
 
@@ -45,5 +84,19 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-border bg-card shadow-card;
+  }
+
+  .card-interactive {
+    @apply cursor-pointer transition-all duration-200 hover:border-primary/40 hover:shadow-card-hover;
+  }
+
+  .input {
+    @apply w-full rounded-btn border border-border bg-card px-3.5 py-2.5 text-base text-card-foreground shadow-sm transition-colors duration-200 placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10;
   }
 }

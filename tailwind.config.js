@@ -1,37 +1,43 @@
 /** @type {import('tailwindcss').Config} */
+const color = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         primary: {
-          DEFAULT: 'var(--color-primary)',
-          foreground: 'var(--color-on-primary)',
+          DEFAULT: color('primary'),
+          hover: color('primary-hover'),
+          soft: color('primary-soft'),
+          foreground: color('on-primary'),
         },
         secondary: {
-          DEFAULT: 'var(--color-secondary)',
-          foreground: 'var(--color-on-secondary)',
+          DEFAULT: color('secondary'),
+          foreground: color('on-secondary'),
         },
         accent: {
-          DEFAULT: 'var(--color-accent)',
-          foreground: 'var(--color-on-accent)',
+          DEFAULT: color('accent'),
+          hover: color('accent-hover'),
+          soft: color('accent-soft'),
+          foreground: color('on-accent'),
         },
-        background: 'var(--color-background)',
-        foreground: 'var(--color-foreground)',
+        background: color('background'),
+        foreground: color('foreground'),
         card: {
-          DEFAULT: 'var(--color-card)',
-          foreground: 'var(--color-card-foreground)',
+          DEFAULT: color('card'),
+          foreground: color('card-foreground'),
         },
         muted: {
-          DEFAULT: 'var(--color-muted)',
-          foreground: 'var(--color-muted-foreground)',
+          DEFAULT: color('muted'),
+          foreground: color('muted-foreground'),
         },
-        border: 'var(--color-border)',
+        border: color('border'),
         destructive: {
-          DEFAULT: 'var(--color-destructive)',
-          foreground: 'var(--color-on-destructive)',
+          DEFAULT: color('destructive'),
+          foreground: color('on-destructive'),
         },
-        ring: 'var(--color-ring)',
+        ring: color('ring'),
       },
       fontFamily: {
         sans: [
@@ -43,7 +49,15 @@ export default {
         ],
       },
       borderRadius: {
-        card: '12px',
+        card: '16px',
+        btn: '10px',
+      },
+      boxShadow: {
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
+      },
+      transitionTimingFunction: {
+        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

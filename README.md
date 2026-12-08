@@ -30,6 +30,20 @@ npm run dev                 # http://localhost:5173
 | `npm run typecheck` | Verificación de tipos |
 | `npm run lint` | ESLint |
 
+## Rutas
+
+| Ruta | Acceso | Descripción |
+|------|--------|-------------|
+| `/` | Público | Portada con enlace a la reserva demo |
+| `/reservar/:slug` | Público | Flujo de reserva en 5 pasos |
+| `/login` | Público | Acceso del personal de la clínica |
+| `/panel` | Con sesión | Resumen: citas de hoy, pendientes y próxima cita |
+| `/panel/citas` | Con sesión | Agenda por rango; confirmar, completar, cancelar |
+| `/panel/doctores` | Con sesión | Doctores, horarios y servicios asignados |
+| `/panel/servicios` | Con sesión | Catálogo de servicios |
+
+La sesión usa cookies httpOnly emitidas por la API (`POST /api/v1/auth/login`). `apiFetch` reintenta una vez con `POST /api/v1/auth/refresh` cuando el access token expira. El usuario demo es `owner@sonrisa.test` / `demo1234`.
+
 ## Estructura
 
 ```
