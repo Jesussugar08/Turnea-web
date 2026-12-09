@@ -5,7 +5,7 @@ import type { Slot } from '../../../lib/types';
 import { buildDays, formatDateShort, formatTime } from '../../../lib/format';
 import { es } from '../../../i18n/es';
 import { Button } from '../../../components/Button';
-import { Spinner } from '../../../components/Spinner';
+import { Skeleton } from '../../../components/Skeleton';
 
 interface SlotStepProps {
   slug: string;
@@ -49,12 +49,18 @@ export function SlotStep({
       </div>
 
       <div
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2"
+        className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6"
         role="tablist"
         aria-label={es.booking.chooseDate}
       >
-        {days.map((day) => {
+        {days.map((day, index) => {
           const isSelected = day.key === selectedKey;
+          const relativeLabel =
+            index === 0
+              ? es.booking.today
+              : index === 1
+                ? es.booking.tomorrow
+                : '\u00A0';
           return (
             <button
               key={day.key}
@@ -65,12 +71,19 @@ export function SlotStep({
                 setSelectedKey(day.key);
                 setSelectedSlot(null);
               }}
-              className={`flex min-w-[3.5rem] shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg border px-3 py-2 shadow-sm transition-colors duration-200 ${
+              className={`flex min-w-[3.75rem] shrink-0 snap-start cursor-pointer flex-col items-center gap-0.5 rounded-lg border px-3 py-2 shadow-sm transition-colors duration-200 ${
                 isSelected
                   ? 'border-accent bg-accent text-accent-foreground'
                   : 'border-border bg-card text-card-foreground hover:border-primary/50 hover:bg-primary-soft'
               }`}
             >
+              <span
+                className={`text-[10px] font-semibold uppercase tracking-wide ${
+                  isSelected ? 'text-accent-foreground/80' : 'text-muted-foreground'
+                }`}
+              >
+                {relativeLabel}
+              </span>
               <span className="text-xs font-medium">{day.weekday}</span>
               <span className="text-lg font-bold leading-none">{day.day}</span>
               <span className="text-xs">{day.month}</span>
@@ -83,12 +96,20 @@ export function SlotStep({
         <h3 className="font-semibold">{es.booking.chooseTime}</h3>
         <p className="mt-0.5 text-sm text-muted-foreground">
           {formatDateShort(`${selectedKey}T12:00:00.000Z`, timezone)}
+          <span aria-hidden="true"> · </span>
+          <span className="text-xs">{es.booking.localTime}</span>
         </p>
       </div>
 
       {slotsQuery.isLoading ? (
-        <div className="flex justify-center py-10" role="status">
-          <Spinner className="h-7 w-7 text-primary" />
+        <div
+          className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5"
+          role="status"
+          aria-label={es.common.loading}
+        >
+          {Array.from({ length: 10 }).map((_, index) => (
+            <Skeleton key={index} className="h-11 w-full" />
+          ))}
         </div>
       ) : slotsQuery.isError ? (
         <div className="card p-6 text-center">
@@ -104,7 +125,7 @@ export function SlotStep({
           </Button>
         </div>
       ) : slotsQuery.data && slotsQuery.data.length > 0 ? (
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5">
           {slotsQuery.data.map((slot) => {
             const isSelected = slot.startsAt === selectedSlot?.startsAt;
             return (
@@ -113,7 +134,7 @@ export function SlotStep({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedSlot(slot)}
-                className={`cursor-pointer rounded-lg border px-3 py-2 text-sm font-semibold shadow-sm transition-colors duration-200 ${
+                className={`min-h-11 cursor-pointer rounded-lg border px-3 py-2 text-sm font-semibold shadow-sm transition-colors duration-200 ${
                   isSelected
                     ? 'border-accent bg-accent text-accent-foreground'
                     : 'border-border bg-card text-card-foreground hover:border-primary/50 hover:bg-primary-soft'
@@ -135,11 +156,12 @@ export function SlotStep({
         </div>
       )}
 
-      <div className="flex justify-between">
-        <Button variant="ghost" onClick={onBack}>
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+        <Button variant="ghost" className="w-full sm:w-auto" onClick={onBack}>
           {es.common.back}
         </Button>
         <Button
+          className="w-full sm:w-auto"
           onClick={() => selectedSlot && onConfirm(selectedSlot)}
           disabled={!selectedSlot}
         >

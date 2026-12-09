@@ -14,12 +14,12 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
       <div>
         <h1 className="text-2xl font-bold">{title}</h1>
         {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
       </div>
-      {actions}
+      {actions && <div className="w-full sm:w-auto">{actions}</div>}
     </div>
   );
 }

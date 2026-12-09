@@ -129,14 +129,18 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
         </div>
 
         <div>
-          <label className="flex cursor-pointer items-start gap-3">
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-btn border bg-card p-3 transition-colors duration-200 hover:border-primary/40 ${
+              errors.consent ? 'border-destructive' : 'border-border'
+            }`}
+          >
             <input
               type="checkbox"
-              className="mt-0.5 h-5 w-5 cursor-pointer rounded border-border accent-accent"
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-accent"
               aria-invalid={errors.consent ? true : undefined}
               {...register('consent')}
             />
-            <span className="text-sm">{es.booking.consent}</span>
+            <span className="text-sm leading-snug">{es.booking.consent}</span>
           </label>
           {errors.consent && (
             <p className="mt-1 text-sm text-destructive">
@@ -156,11 +160,11 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
         />
       </div>
 
-      <div className="flex justify-between">
-        <Button variant="ghost" type="button" onClick={onBack}>
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+        <Button variant="ghost" className="w-full sm:w-auto" type="button" onClick={onBack}>
           {es.common.back}
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button className="w-full sm:w-auto" type="submit" disabled={isSubmitting}>
           {isSubmitting ? es.booking.confirming : es.booking.confirmButton}
         </Button>
       </div>

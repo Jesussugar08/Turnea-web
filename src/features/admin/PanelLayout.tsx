@@ -117,7 +117,7 @@ export function PanelLayout() {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         {/* Mobile header */}
         <header className="border-b border-border bg-card shadow-sm lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">

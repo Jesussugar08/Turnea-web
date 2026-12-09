@@ -44,7 +44,7 @@ export function ServicesPage() {
               </p>
             )}
 
-            <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
+            <dl className="mt-4 grid grid-cols-1 gap-3 text-sm min-[380px]:grid-cols-3">
               <div>
                 <dt className="text-xs text-muted-foreground">
                   {es.admin.duration}
