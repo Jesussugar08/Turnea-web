@@ -1,10 +1,22 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchAdminDoctors } from '../../lib/api';
 import { formatWeekday } from '../../lib/format';
 import { es } from '../../i18n/es';
+import { Button } from '../../components/Button';
+import { useSession } from '../auth/useSession';
 import { ErrorBlock, LoadingBlock, PageHeader } from './ui';
+import { WorkingHoursEditor } from './WorkingHoursEditor';
+
+const SCHEDULE_EDITOR_ROLES = ['OWNER', 'ADMIN'];
 
 export function DoctorsPage() {
+  const session = useSession();
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const canEditSchedules = SCHEDULE_EDITOR_ROLES.includes(
+    session.data?.user.role ?? '',
+  );
+
   const doctors = useQuery({
     queryKey: ['admin', 'doctors'],
     queryFn: fetchAdminDoctors,
@@ -46,10 +58,27 @@ export function DoctorsPage() {
             </div>
 
             <div className="mt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {es.booking.stepSchedule}
-              </h3>
-              {doctor.workingHours.length === 0 ? (
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  {es.booking.stepSchedule}
+                </h3>
+                {canEditSchedules && editingId !== doctor.id && (
+                  <Button
+                    variant="ghost"
+                    size="md"
+                    className="px-2 py-1"
+                    onClick={() => setEditingId(doctor.id)}
+                  >
+                    {es.admin.editHours}
+                  </Button>
+                )}
+              </div>
+              {editingId === doctor.id ? (
+                <WorkingHoursEditor
+                  doctor={doctor}
+                  onClose={() => setEditingId(null)}
+                />
+              ) : doctor.workingHours.length === 0 ? (
                 <p className="mt-1 text-sm text-muted-foreground">
                   {es.admin.noWorkingHours}
                 </p>

@@ -9,6 +9,7 @@ import type {
   AdminDoctor,
   AdminOverview,
   AdminService,
+  AdminWorkingHours,
   AppointmentStatus,
   BookingConfirmation,
   PublicClinic,
@@ -132,6 +133,25 @@ export function updateAppointmentStatus(
 
 export function fetchAdminDoctors(): Promise<AdminDoctor[]> {
   return apiFetch<AdminDoctor[]>('/api/v1/admin/doctors');
+}
+
+export interface WorkingHoursBlockInput {
+  weekday: number;
+  startTime: string;
+  endTime: string;
+}
+
+export function updateDoctorWorkingHours(
+  id: string,
+  blocks: WorkingHoursBlockInput[],
+): Promise<{ workingHours: AdminWorkingHours[] }> {
+  return apiFetch<{ workingHours: AdminWorkingHours[] }>(
+    `/api/v1/admin/doctors/${encodeURIComponent(id)}/working-hours`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({ blocks }),
+    },
+  );
 }
 
 export function fetchAdminServices(): Promise<AdminService[]> {
