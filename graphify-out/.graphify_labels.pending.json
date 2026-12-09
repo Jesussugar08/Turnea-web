@@ -1,0 +1,17 @@
+{
+  "0": "package.json",
+  "1": "AppointmentsPage.tsx",
+  "2": "PanelLayout.tsx",
+  "3": "schemas.ts",
+  "4": "Button",
+  "5": "api.ts",
+  "6": "apiFetch",
+  "7": "enums.ts",
+  "8": "Design System Master File",
+  "9": "compilerOptions",
+  "10": "tailwind.config.js",
+  "11": "zod",
+  "12": "postcss.config.js",
+  "13": "ConfirmationStep",
+  "14": "AGENTS.md"
+}
