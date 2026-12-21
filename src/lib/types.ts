@@ -28,6 +28,8 @@ export interface PublicDoctor {
   displayName: string;
   specialty: string | null;
   photoUrl: string | null;
+  /** Services this doctor offers. */
+  serviceIds: string[];
 }
 
 export interface Slot {

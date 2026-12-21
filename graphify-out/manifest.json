@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/features/admin/DoctorsPage.tsx": {
-    "mtime": 1796759206.914676,
-    "seen": 1796838295.6325812,
-    "ast_hash": "266384b38937bafefe4059e19d466930",
+    "mtime": 1796842405.72281,
+    "seen": 1796842535.3506224,
+    "ast_hash": "9308a87e0d6c5d3fc5d1276867425024",
     "semantic_hash": ""
   },
   "src/features/admin/OverviewPage.tsx": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/features/booking/BookingPage.tsx": {
-    "mtime": 1796839659.148247,
-    "seen": 1796839668.216304,
-    "ast_hash": "03da3e3df04850a1e8f10a3c36a818fc",
+    "mtime": 1797881842.1719575,
+    "seen": 1797881869.9466927,
+    "ast_hash": "636462786b173f42c378c2dab05ba260",
     "semantic_hash": ""
   },
   "src/features/booking/StepIndicator.tsx": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/i18n/es.ts": {
-    "mtime": 1796839304.1051662,
-    "seen": 1796839668.216304,
-    "ast_hash": "34a5ea3c6f78f70b41d83bfa729bb87f",
+    "mtime": 1797881842.1719575,
+    "seen": 1797881869.9466927,
+    "ast_hash": "a4213b30310f4e558b9e9ffc4def6a4a",
     "semantic_hash": ""
   },
   "src/index.css": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/lib/api.ts": {
-    "mtime": 1796755568.9429376,
-    "seen": 1796838295.6325812,
-    "ast_hash": "b7dbb2e9ca87373174b43b080706020a",
+    "mtime": 1796842389.052624,
+    "seen": 1796842535.3506224,
+    "ast_hash": "95e224b804ca1d2db1905e0c15abbc3c",
     "semantic_hash": ""
   },
   "src/lib/apiClient.ts": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "src/lib/types.ts": {
-    "mtime": 1796755560.3217278,
-    "seen": 1796838295.6325812,
-    "ast_hash": "64a12e96caf66bd55cd1ed92130b0c57",
+    "mtime": 1797881842.1719575,
+    "seen": 1797881869.9466927,
+    "ast_hash": "2277187bd6600c0942c1bc1d1e571e54",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -261,6 +261,12 @@
     "mtime": 1796838300.3744867,
     "seen": 1796839668.216304,
     "ast_hash": "985c2e1d3d6b1b9d10b6521b4361a295",
+    "semantic_hash": ""
+  },
+  "src/features/admin/WorkingHoursEditor.tsx": {
+    "mtime": 1796842398.180802,
+    "seen": 1796842535.3506224,
+    "ast_hash": "8605b64e7e56b7e563bd8b4245a87b36",
     "semantic_hash": ""
   },
   "package-lock.json": {

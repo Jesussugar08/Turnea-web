@@ -125,6 +125,23 @@ export function BookingPage() {
     );
   }
 
+  const availableDoctors = doctorsQuery.data?.filter(
+    (d) => !service || d.serviceIds.includes(service.id),
+  );
+
+  const handleSelectService = (id: string) => {
+    setService(servicesQuery.data?.find((s) => s.id === id) ?? null);
+    if (id === service?.id) return;
+    // Slots depend on the service, and the doctor may not offer the new one.
+    setSlot(null);
+    if (doctor && !doctor.serviceIds.includes(id)) setDoctor(null);
+  };
+
+  const handleSelectDoctor = (id: string) => {
+    setDoctor(availableDoctors?.find((d) => d.id === id) ?? null);
+    if (id !== doctor?.id) setSlot(null);
+  };
+
   const handleContactSubmit = async (contact: ContactDetails) => {
     if (!service || !doctor || !slot) return;
     const input: PublicBookingInput = {
@@ -255,9 +272,7 @@ export function BookingPage() {
                   services={servicesQuery.data}
                   isLoading={servicesQuery.isLoading}
                   selectedId={service?.id ?? null}
-                  onSelect={(id) =>
-                    setService(servicesQuery.data?.find((s) => s.id === id) ?? null)
-                  }
+                  onSelect={handleSelectService}
                   onNext={() => setStep(1)}
                   onBack={() => navigate('/')}
                 />
@@ -265,12 +280,10 @@ export function BookingPage() {
 
               {step === 1 && (
                 <DoctorStep
-                  doctors={doctorsQuery.data}
+                  doctors={availableDoctors}
                   isLoading={doctorsQuery.isLoading}
                   selectedId={doctor?.id ?? null}
-                  onSelect={(id) =>
-                    setDoctor(doctorsQuery.data?.find((d) => d.id === id) ?? null)
-                  }
+                  onSelect={handleSelectDoctor}
                   onNext={() => setStep(2)}
                   onBack={() => setStep(0)}
                 />
