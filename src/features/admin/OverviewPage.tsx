@@ -1,18 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { fetchOverview } from '../../lib/api';
+import { fetchAdminAppointments, fetchOverview } from '../../lib/api';
 import { formatDateLong, formatTime } from '../../lib/format';
 import { es } from '../../i18n/es';
+import { Ticket } from '../../components/Ticket';
 import { useSession } from '../auth/useSession';
-import {
-  CalendarIcon,
-  CheckIcon,
-  ClockIcon,
-  PhoneIcon,
-  ServicesIcon,
-  UsersIcon,
-} from './icons';
-import { ErrorBlock, LoadingBlock, PageHeader, StatusBadge } from './ui';
+import { AgendaList } from './AgendaList';
+import { FreeSpaces } from './FreeSpaces';
+import { PhoneIcon } from './icons';
+import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from './ui';
 
 export function OverviewPage() {
   const session = useSession();
@@ -21,6 +17,12 @@ export function OverviewPage() {
     queryKey: ['admin', 'overview'],
     queryFn: fetchOverview,
   });
+  const today = overview.data?.today ?? '';
+  const agenda = useQuery({
+    queryKey: ['admin', 'appointments', today, today],
+    queryFn: () => fetchAdminAppointments({ from: today, to: today }),
+    enabled: today !== '',
+  });
 
   if (overview.isLoading) return <LoadingBlock />;
   if (overview.isError || !overview.data) {
@@ -28,108 +30,93 @@ export function OverviewPage() {
   }
 
   const data = overview.data;
-  const kpis = [
-    {
-      label: es.admin.kpiToday,
-      value: data.todayAppointments,
-      icon: CalendarIcon,
-    },
-    {
-      label: es.admin.kpiPending,
-      value: data.pendingAppointments,
-      icon: ClockIcon,
-    },
-    {
-      label: es.admin.kpiWeek,
-      value: data.upcomingAppointments,
-      icon: CheckIcon,
-    },
-    {
-      label: es.admin.kpiDoctors,
-      value: data.activeDoctors,
-      icon: UsersIcon,
-    },
-    {
-      label: es.admin.kpiServices,
-      value: data.activeServices,
-      icon: ServicesIcon,
-    },
+  const next = data.nextAppointment;
+  const counts = [
+    { label: es.admin.kpiToday, value: data.todayAppointments },
+    { label: es.admin.kpiPending, value: data.pendingAppointments },
+    { label: es.admin.kpiWeek, value: data.upcomingAppointments },
   ];
 
   return (
     <div>
-      <PageHeader title={es.admin.overviewTitle} hint={es.admin.overviewHint} />
+      <PageHeader title={formatDateLong(`${data.today}T12:00:00.000Z`, 'UTC')} />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-        {kpis.map(({ label, value, icon: Icon }) => (
-          <div
-            key={label}
-            className="card p-4"
-          >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-btn bg-primary-soft text-primary ring-1 ring-primary/10">
-              <Icon className="h-5 w-5" />
-            </span>
-            <p className="mt-3 text-2xl font-bold tabular-nums">{value}</p>
-            <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-              {label}
-            </p>
+      <dl className="mb-8 flex flex-wrap gap-x-10 gap-y-3 border-y border-border py-4">
+        {counts.map(({ label, value }) => (
+          <div key={label} className="flex flex-row-reverse items-baseline justify-end gap-2">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="font-display text-3xl font-extrabold leading-none tabular-nums">
+              {value}
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      <section className="mt-8">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">{es.admin.nextAppointment}</h2>
-          <Link
-            to="/panel/citas"
-            className="text-sm font-medium text-primary hover:underline"
-          >
-            {es.admin.seeAppointments}
-          </Link>
-        </div>
-
-        {data.nextAppointment ? (
-          <div className="card p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {formatDateLong(data.nextAppointment.startsAt, data.timezone)}
-                </p>
-                <p className="mt-1 text-xl font-bold">
-                  {formatTime(data.nextAppointment.startsAt, data.timezone)}
-                  <span className="ml-2 text-base font-medium text-muted-foreground">
-                    {data.nextAppointment.patient.fullName}
-                  </span>
-                </p>
-                <p className="mt-1 text-sm">
-                  {data.nextAppointment.service.name} ·{' '}
-                  {data.nextAppointment.doctor.displayName}
-                </p>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <section className="lg:order-last">
+          <h2 className="mb-3 font-display text-2xl font-bold">{es.admin.nextAppointment}</h2>
+          {next ? (
+            <Ticket
+              heading={next.patient.fullName}
+              time={formatTime(next.startsAt, data.timezone)}
+              date={formatDateLong(next.startsAt, data.timezone)}
+              rows={[
+                { label: es.booking.service, value: next.service.name },
+                { label: es.booking.doctor, value: next.doctor.displayName },
+              ]}
+              footer={
                 <a
-                  href={`tel:${data.nextAppointment.patient.phone}`}
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  href={`tel:${next.patient.phone}`}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:no-underline"
                 >
-                  <PhoneIcon className="h-4 w-4" />
-                  {data.nextAppointment.patient.phone}
+                  <PhoneIcon className="h-5 w-5" />
+                  {es.admin.call} {next.patient.phone}
                 </a>
-              </div>
-              <StatusBadge status={data.nextAppointment.status} />
-            </div>
-          </div>
-        ) : (
-          <div className="card border-dashed p-8 text-center">
-            <p className="font-semibold">{es.admin.noNextAppointment}</p>
-            {slug && (
+              }
+            />
+          ) : (
+            <EmptyBlock
+              title={es.admin.noNextAppointment}
+              hint={es.admin.shareLinkHint}
+              action={
+                slug && (
+                  <Link
+                    to={`/reservar/${slug}`}
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {es.admin.navPublic}
+                  </Link>
+                )
+              }
+            />
+          )}
+        </section>
+
+        <div className="flex min-w-0 flex-col gap-10">
+          <FreeSpaces timezone={data.timezone} slug={slug} />
+
+          <section>
+            <div className="mb-3 flex items-baseline justify-between gap-3">
+              <h2 className="font-display text-2xl font-bold">{es.admin.todayAgenda}</h2>
               <Link
-                to={`/reservar/${slug}`}
-                className="mt-2 inline-block text-sm font-medium text-primary hover:underline"
+                to="/panel/citas"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
               >
-                {es.admin.navPublic}
+                {es.admin.seeAppointments}
               </Link>
+            </div>
+            {agenda.isError ? (
+              <ErrorBlock onRetry={() => agenda.refetch()} />
+            ) : !agenda.data ? (
+              <LoadingBlock />
+            ) : agenda.data.length === 0 ? (
+              <EmptyBlock title={es.admin.emptyToday} />
+            ) : (
+              <AgendaList appointments={agenda.data} timezone={data.timezone} />
             )}
-          </div>
-        )}
-      </section>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

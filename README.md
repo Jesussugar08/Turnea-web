@@ -37,7 +37,7 @@ npm run dev                 # http://localhost:5173
 | `/` | Público | Portada con enlace a la reserva demo |
 | `/reservar/:slug` | Público | Flujo de reserva en 5 pasos |
 | `/login` | Público | Acceso del personal de la clínica |
-| `/panel` | Con sesión | Resumen: citas de hoy, pendientes y próxima cita |
+| `/panel` | Con sesión | Hoy: agenda del día, citas por confirmar y próxima cita |
 | `/panel/citas` | Con sesión | Agenda por rango; confirmar, completar, cancelar |
 | `/panel/doctores` | Con sesión | Doctores, horarios y servicios asignados |
 | `/panel/servicios` | Con sesión | Catálogo de servicios |
@@ -58,7 +58,7 @@ src/
 
 ## Tokens de diseño
 
-Los colores, tipografía (Atkinson Hyperlegible) y espaciado están definidos como variables CSS en `src/index.css` y mapeados en `tailwind.config.js`. El sistema de diseño completo está en `design-system/turnea/MASTER.md`.
+Los colores, tipografía (Sofia Sans y Sofia Sans Condensed) y radios están definidos como variables CSS en `src/index.css` y mapeados en `tailwind.config.js`. El sistema de diseño completo está en `design-system/turnea/MASTER.md`.
 
 ## Esquemas compartidos
 

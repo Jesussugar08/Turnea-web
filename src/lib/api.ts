@@ -6,6 +6,7 @@
 import { apiFetch } from './apiClient';
 import type {
   AdminAppointment,
+  AdminAvailability,
   AdminDoctor,
   AdminOverview,
   AdminService,
@@ -98,6 +99,26 @@ export function fetchSession(): Promise<Session> {
 
 export function fetchOverview(): Promise<AdminOverview> {
   return apiFetch<AdminOverview>('/api/v1/admin/overview');
+}
+
+export function fetchAvailability(): Promise<AdminAvailability> {
+  return apiFetch<AdminAvailability>('/api/v1/admin/availability');
+}
+
+export interface StaffAppointmentInput {
+  doctorId: string;
+  serviceId: string;
+  startsAt: string;
+  patient: { fullName: string; phone: string };
+}
+
+export function createStaffAppointment(
+  input: StaffAppointmentInput,
+): Promise<AdminAppointment> {
+  return apiFetch<AdminAppointment>('/api/v1/admin/appointments', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
 }
 
 export interface AdminAppointmentsParams {

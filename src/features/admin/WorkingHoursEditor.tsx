@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateDoctorWorkingHours } from '../../lib/api';
 import type { WorkingHoursBlockInput } from '../../lib/api';
 import type { AdminDoctor } from '../../lib/types';
-import { formatWeekday } from '../../lib/format';
+import { formatWeekdayLong } from '../../lib/format';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
 
@@ -35,7 +35,7 @@ function validateBlocks(blocks: WorkingHoursBlockInput[]): string | null {
   return overlaps ? es.admin.hoursOverlap : null;
 }
 
-const inputClass = 'input py-2 text-sm';
+const inputClass = 'input px-2.5';
 
 export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps) {
   const queryClient = useQueryClient();
@@ -81,7 +81,7 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
   };
 
   return (
-    <form className="mt-4 space-y-3" onSubmit={handleSubmit} noValidate>
+    <form className="mt-3 space-y-4" onSubmit={handleSubmit} noValidate>
       {blocks.length === 0 && (
         <p className="text-sm text-muted-foreground">{es.admin.hoursEmpty}</p>
       )}
@@ -89,9 +89,9 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
       {blocks.map((block, index) => (
         <div
           key={index}
-          className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2"
+          className="grid grid-cols-2 items-end gap-2 border-b border-border pb-2 sm:grid-cols-[minmax(0,1fr)_8.25rem_8.25rem_auto]"
         >
-          <label className="text-xs text-muted-foreground">
+          <label className="col-span-2 text-sm text-muted-foreground sm:col-span-1">
             {es.admin.hoursDay}
             <select
               className={`${inputClass} mt-1`}
@@ -102,12 +102,12 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
             >
               {WEEKDAY_ORDER.map((weekday) => (
                 <option key={weekday} value={weekday}>
-                  {formatWeekday(weekday)}
+                  {formatWeekdayLong(weekday)}
                 </option>
               ))}
             </select>
           </label>
-          <label className="text-xs text-muted-foreground">
+          <label className="text-sm text-muted-foreground">
             {es.admin.hoursFrom}
             <input
               type="time"
@@ -116,7 +116,7 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
               onChange={(event) => updateBlock(index, { startTime: event.target.value })}
             />
           </label>
-          <label className="text-xs text-muted-foreground">
+          <label className="text-sm text-muted-foreground">
             {es.admin.hoursTo}
             <input
               type="time"
@@ -127,8 +127,8 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
           </label>
           <Button
             variant="ghost"
-            size="md"
-            className="px-2"
+            size="sm"
+            className="col-span-full justify-self-start px-0 sm:col-span-1 sm:mb-1"
             onClick={() => removeBlock(index)}
           >
             {es.admin.removeBlock}
@@ -141,12 +141,12 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
       </Button>
 
       {validationError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="font-semibold text-destructive">
           {validationError}
         </p>
       )}
       {save.isError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="font-semibold text-destructive">
           {es.admin.hoursSaveError}
         </p>
       )}

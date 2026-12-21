@@ -2,7 +2,6 @@ import type { ComponentType, SVGProps } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { es } from '../../i18n/es';
 import { Wordmark } from '../../components/Wordmark';
-import { Button } from '../../components/Button';
 import type { SessionUser } from '../../lib/types';
 import { useLogout, useSession } from '../auth/useSession';
 import {
@@ -35,18 +34,9 @@ const ROLE_LABELS: Record<SessionUser['role'], string> = {
   DOCTOR: es.admin.roleDoctor,
 };
 
-function initialsOf(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  const first = parts[0]?.[0] ?? '';
-  const second = parts[1]?.[0] ?? '';
-  return `${first}${second}`.toUpperCase();
-}
-
 function navClass({ isActive }: { isActive: boolean }): string {
-  return `flex items-center gap-3 rounded-btn px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${
-    isActive
-      ? 'bg-accent text-accent-foreground shadow-sm'
-      : 'text-foreground hover:bg-muted'
+  return `flex min-h-11 items-center gap-3 rounded-btn px-3 font-semibold transition-colors duration-150 ${
+    isActive ? 'bg-primary-hover text-white' : 'text-white/85 hover:bg-primary-hover/60 hover:text-white'
   }`;
 }
 
@@ -66,13 +56,13 @@ export function PanelLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-background lg:flex">
+    <div className="min-h-screen lg:flex">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card p-4 lg:flex">
-        <Link to="/panel" aria-label={es.app.name} className="px-2 py-1">
-          <Wordmark className="text-2xl" />
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col overflow-y-auto bg-primary p-4 text-primary-foreground lg:flex">
+        <Link to="/panel" aria-label={es.app.name} className="px-3 py-1">
+          <Wordmark className="text-3xl" />
         </Link>
-        <p className="mt-1 px-2 text-xs text-muted-foreground">{clinic.name}</p>
+        <p className="mt-2 px-3 text-white/85">{clinic.name}</p>
 
         <nav className="mt-6 flex flex-1 flex-col gap-1" aria-label={es.admin.panel}>
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
@@ -86,84 +76,63 @@ export function PanelLayout() {
             to={`/reservar/${clinic.slug}`}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 flex items-center gap-3 rounded-btn px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
+            className="mt-4 flex min-h-11 items-center gap-3 rounded-btn px-3 text-white/85 transition-colors duration-150 hover:bg-primary-hover/60 hover:text-white"
           >
             <ExternalIcon className="h-5 w-5 shrink-0" />
             {es.admin.navPublic}
           </Link>
         </nav>
 
-        <div className="mt-4 border-t border-border pt-4">
-          <div className="flex items-center gap-3 px-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground ring-2 ring-primary/10">
-              {initialsOf(user.name)}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{user.name}</p>
-              <p className="text-xs text-muted-foreground">
-                {ROLE_LABELS[user.role]}
-              </p>
-            </div>
-          </div>
-          <Button
-            variant="ghost"
-            className="mt-2 w-full justify-start"
+        <div className="mt-4 border-t border-white/25 px-3 pt-4">
+          <p className="truncate font-semibold">{user.name}</p>
+          <p className="text-sm text-white/85">{ROLE_LABELS[user.role]}</p>
+          <button
+            type="button"
+            className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold underline-offset-4 hover:underline disabled:opacity-50"
             onClick={handleLogout}
             disabled={logout.isPending}
           >
             <LogoutIcon className="h-5 w-5" />
             {es.common.logout}
-          </Button>
+          </button>
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile header */}
-        <header className="border-b border-border bg-card shadow-sm lg:hidden">
-          <div className="flex items-center justify-between px-4 py-3">
+        <header className="bg-primary text-primary-foreground lg:hidden">
+          <div className="flex items-center justify-between gap-3 px-4 pt-3">
             <Link to="/panel" aria-label={es.app.name}>
-              <Wordmark className="text-xl" />
+              <Wordmark className="text-2xl" />
             </Link>
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground ring-2 ring-primary/10">
-                {initialsOf(user.name)}
-              </span>
-              <Button
-                variant="ghost"
-                className="px-2 py-1.5"
-                aria-label={es.common.logout}
-                onClick={handleLogout}
-                disabled={logout.isPending}
-              >
-                <LogoutIcon className="h-5 w-5" />
-              </Button>
-            </div>
+            <button
+              type="button"
+              className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-4 hover:underline disabled:opacity-50"
+              onClick={handleLogout}
+              disabled={logout.isPending}
+            >
+              {es.common.logout}
+            </button>
           </div>
-          <nav
-            className="-mx-0 flex gap-1 overflow-x-auto px-3 pb-2"
-            aria-label={es.admin.panel}
-          >
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          <nav className="grid grid-cols-4 px-1" aria-label={es.admin.panel}>
+            {NAV_ITEMS.map(({ to, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  `flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-accent text-accent-foreground'
-                      : 'bg-muted text-foreground'
+                  `flex min-h-12 items-center justify-center border-b-4 font-semibold transition-colors duration-150 ${
+                    isActive ? 'border-white text-white' : 'border-transparent text-white/85'
                   }`
                 }
               >
-                <Icon className="h-4 w-4" />
                 {label}
               </NavLink>
             ))}
           </nav>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 lg:px-10 lg:py-10">
           <Outlet />
         </main>
       </div>

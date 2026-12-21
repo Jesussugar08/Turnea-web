@@ -45,31 +45,26 @@ export function LoginPage() {
   });
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card shadow-sm">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <Link to="/" aria-label={es.app.name}>
-            <Wordmark className="text-2xl" />
-          </Link>
-          <Link
-            to="/"
-            className="text-sm font-medium text-primary hover:underline"
-          >
-            {es.auth.backToPublic}
-          </Link>
-        </div>
+    <div className="grid min-h-screen grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] lg:grid-rows-1">
+      <header className="flex items-center justify-between gap-4 bg-primary px-5 py-4 text-primary-foreground lg:flex-col lg:items-start lg:px-10 lg:py-8">
+        <Link to="/" aria-label={es.app.name}>
+          <Wordmark className="text-3xl lg:text-5xl" />
+        </Link>
+        <Link to="/" className="py-2 font-semibold underline-offset-4 hover:underline">
+          {es.auth.backToPublic}
+        </Link>
       </header>
 
-      <main className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
-        <div className="card p-6 sm:p-8">
-          <h1 className="text-2xl font-bold">{es.auth.title}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {es.auth.subtitle}
-          </p>
+      <main className="flex items-start px-5 py-10 sm:px-10 lg:items-center lg:px-20">
+        <div className="w-full max-w-sm">
+          <h1 className="font-display text-5xl font-extrabold leading-none tracking-tight">
+            {es.auth.title}
+          </h1>
+          <p className="mt-3 text-muted-foreground">{es.auth.subtitle}</p>
 
-          <form className="mt-6 flex flex-col gap-4" onSubmit={onSubmit} noValidate>
+          <form className="mt-8 flex flex-col gap-5" onSubmit={onSubmit} noValidate>
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
+              <label htmlFor="email" className="mb-1.5 block font-semibold">
                 {es.auth.email}
               </label>
               <input
@@ -82,7 +77,7 @@ export function LoginPage() {
                 {...register('email')}
               />
               {errors.email && (
-                <p className="mt-1 text-sm text-destructive">
+                <p className="mt-1.5 font-semibold text-destructive">
                   {errors.email.message}
                 </p>
               )}
@@ -91,7 +86,7 @@ export function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-sm font-medium"
+                className="mb-1.5 block font-semibold"
               >
                 {es.auth.password}
               </label>
@@ -105,14 +100,14 @@ export function LoginPage() {
                 {...register('password')}
               />
               {errors.password && (
-                <p className="mt-1 text-sm text-destructive">
+                <p className="mt-1.5 font-semibold text-destructive">
                   {errors.password.message}
                 </p>
               )}
             </div>
 
             {errorMessage && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="font-semibold text-destructive">
                 {errorMessage}
               </p>
             )}
@@ -122,7 +117,7 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <p className="mt-6 rounded-btn border border-border bg-muted px-3 py-2 text-center text-xs text-muted-foreground">
+          <p className="mt-6 text-sm text-muted-foreground">
             {es.auth.demoHint}
           </p>
         </div>

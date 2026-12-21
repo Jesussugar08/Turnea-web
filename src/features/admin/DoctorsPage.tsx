@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchAdminDoctors } from '../../lib/api';
-import { formatWeekday } from '../../lib/format';
+import type { AdminWorkingHours } from '../../lib/types';
+import { formatWeekdayLong } from '../../lib/format';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
 import { useSession } from '../auth/useSession';
@@ -9,6 +10,18 @@ import { ErrorBlock, LoadingBlock, PageHeader } from './ui';
 import { WorkingHoursEditor } from './WorkingHoursEditor';
 
 const SCHEDULE_EDITOR_ROLES = ['OWNER', 'ADMIN'];
+
+/** Blocks grouped per weekday, Monday first, as "08:00 a 12:00". */
+function scheduleByDay(blocks: AdminWorkingHours[]) {
+  return [1, 2, 3, 4, 5, 6, 0]
+    .map((weekday) => ({
+      weekday,
+      hours: blocks
+        .filter((block) => block.weekday === weekday)
+        .map((block) => `${block.startTime} a ${block.endTime}`),
+    }))
+    .filter((day) => day.hours.length > 0);
+}
 
 export function DoctorsPage() {
   const session = useSession();
@@ -31,90 +44,64 @@ export function DoctorsPage() {
     <div>
       <PageHeader title={es.admin.doctorsTitle} hint={es.admin.doctorsHint} />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="sheet divide-y divide-border">
         {doctors.data.map((doctor) => (
           <article
             key={doctor.id}
-            className="card p-5"
+            className="grid gap-x-10 gap-y-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-lg font-semibold">{doctor.displayName}</h2>
-                {doctor.specialty && (
-                  <p className="text-sm text-muted-foreground">
-                    {doctor.specialty}
-                  </p>
-                )}
-              </div>
-              <span
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${
-                  doctor.isBookable
-                    ? 'bg-emerald-50 text-emerald-800 ring-emerald-600/20'
-                    : 'bg-slate-100 text-slate-700 ring-slate-500/20'
-                }`}
-              >
-                {doctor.isBookable ? es.admin.bookable : es.admin.notBookable}
-              </span>
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  {es.booking.stepSchedule}
-                </h3>
-                {canEditSchedules && editingId !== doctor.id && (
-                  <Button
-                    variant="ghost"
-                    size="md"
-                    className="px-2 py-1"
-                    onClick={() => setEditingId(doctor.id)}
-                  >
-                    {es.admin.editHours}
-                  </Button>
-                )}
-              </div>
-              {editingId === doctor.id ? (
-                <WorkingHoursEditor
-                  doctor={doctor}
-                  onClose={() => setEditingId(null)}
-                />
-              ) : doctor.workingHours.length === 0 ? (
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {es.admin.noWorkingHours}
-                </p>
+            <div>
+              <h2 className="font-display text-3xl font-bold leading-tight">
+                {doctor.displayName}
+              </h2>
+              {doctor.specialty && (
+                <p className="text-muted-foreground">{doctor.specialty}</p>
+              )}
+              {!doctor.isBookable && (
+                <p className="mt-1 font-semibold text-warning">{es.admin.notBookable}</p>
+              )}
+              <h3 className="mt-4 text-muted-foreground">{es.admin.offers}</h3>
+              {doctor.services.length === 0 ? (
+                <p>{es.admin.noServices}</p>
               ) : (
-                <ul className="mt-1 space-y-1 text-sm">
-                  {doctor.workingHours.map((block) => (
-                    <li key={`${block.weekday}-${block.startTime}`}>
-                      <span className="inline-block w-10 capitalize text-muted-foreground">
-                        {formatWeekday(block.weekday)}
-                      </span>
-                      {block.startTime}–{block.endTime}
+                <ul>
+                  {doctor.services.map((service) => (
+                    <li key={service.id} className="font-semibold">
+                      {service.name}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
 
-            <div className="mt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {es.admin.tableService}
-              </h3>
-              {doctor.services.length === 0 ? (
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {es.admin.noServices}
-                </p>
+            <div>
+              <div className="flex min-h-10 items-center justify-between gap-3">
+                <h3 className="text-muted-foreground">{es.admin.hours}</h3>
+                {canEditSchedules && editingId !== doctor.id && (
+                  <Button variant="secondary" size="sm" onClick={() => setEditingId(doctor.id)}>
+                    {es.admin.editHours}
+                  </Button>
+                )}
+              </div>
+              {editingId === doctor.id ? (
+                <WorkingHoursEditor doctor={doctor} onClose={() => setEditingId(null)} />
+              ) : doctor.workingHours.length === 0 ? (
+                <p className="mt-1">{es.admin.noWorkingHours}</p>
               ) : (
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {doctor.services.map((service) => (
-                    <li
-                      key={service.id}
-                      className="rounded-full border border-border bg-muted px-2.5 py-1 text-xs font-medium"
-                    >
-                      {service.name}
-                    </li>
+                <dl className="mt-2 divide-y divide-border border-y border-border">
+                  {scheduleByDay(doctor.workingHours).map((day) => (
+                    <div key={day.weekday} className="flex justify-between gap-4 py-2">
+                      <dt className="first-letter:uppercase">{formatWeekdayLong(day.weekday)}</dt>
+                      <dd className="text-right font-semibold tabular-nums">
+                        {day.hours.map((hours) => (
+                          <span key={hours} className="block sm:ml-5 sm:inline">
+                            {hours}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               )}
             </div>
           </article>

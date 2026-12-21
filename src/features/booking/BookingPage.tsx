@@ -27,6 +27,7 @@ import { ServiceStep } from './steps/ServiceStep';
 import { DoctorStep } from './steps/DoctorStep';
 import { SlotStep } from './steps/SlotStep';
 import { ContactStep } from './steps/ContactStep';
+import type { ContactFormValues } from './steps/ContactStep';
 import { ConfirmationStep } from './steps/ConfirmationStep';
 
 const STEPS = [
@@ -36,6 +37,15 @@ const STEPS = [
   es.booking.stepContact,
   es.booking.stepConfirm,
 ];
+
+/** Where "Cambiar" was pressed, and the choices to restore if it is undone. */
+interface EditSession {
+  editStep: number;
+  returnStep: number;
+  service: PublicService | null;
+  doctor: PublicDoctor | null;
+  slot: Slot | null;
+}
 
 export function BookingPage() {
   const { slug = '' } = useParams();
@@ -48,6 +58,9 @@ export function BookingPage() {
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(
     null,
   );
+  const [editing, setEditing] = useState<EditSession | null>(null);
+  // Survives leaving the contact step, so changing a choice never erases it.
+  const contactDraft = useRef<Partial<ContactFormValues>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -187,94 +200,114 @@ export function BookingPage() {
     setSlot(null);
     setConfirmation(null);
     setSubmitError(null);
+    setEditing(null);
+    contactDraft.current = {};
   };
 
   const handleEditStep = (target: number) => {
     setSubmitError(null);
+    // Keep the first snapshot if another change starts before finishing one.
+    setEditing({
+      editStep: target,
+      returnStep: editing?.returnStep ?? step,
+      service: editing?.service ?? service,
+      doctor: editing?.doctor ?? doctor,
+      slot: editing?.slot ?? slot,
+    });
     setStep(target);
   };
 
-  const hasSelection = !!service || !!doctor || !!slot;
+  const goToStep = (target: number) => {
+    if (editing && target >= editing.returnStep) setEditing(null);
+    setStep(target);
+  };
+
+  /** Next step; after a change, skip the choices that are still valid. */
+  const handleNext = () => {
+    if (!editing) {
+      setStep(step + 1);
+      return;
+    }
+    if (!doctor) goToStep(1);
+    else if (!slot) goToStep(2);
+    else goToStep(editing.returnStep);
+  };
+
+  const handleBack = () => {
+    setSubmitError(null);
+    if (editing && step === editing.editStep) {
+      // Undo the change and return to where "Cambiar" was pressed.
+      setService(editing.service);
+      setDoctor(editing.doctor);
+      setSlot(editing.slot);
+      setStep(editing.returnStep);
+      setEditing(null);
+      return;
+    }
+    if (step === 0) navigate('/');
+    else setStep(step - 1);
+  };
+
+  const summary = (
+    <BookingSummary
+      clinicName={clinic.name}
+      service={service}
+      doctor={doctor}
+      slot={slot}
+      timezone={clinic.timezone}
+      currentStep={step}
+      onEdit={handleEditStep}
+    />
+  );
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card shadow-sm">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
+    <div className="min-h-screen">
+      <header className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" aria-label={es.app.name} className="shrink-0">
             <Wordmark className="text-2xl" />
           </Link>
-          <span className="min-w-0 flex-1 truncate text-right text-xs text-muted-foreground sm:text-sm">
-            {clinic.name}
-          </span>
+          <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-5 sm:py-6">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
+      <main className="mx-auto max-w-5xl px-4 pt-6 sm:pb-12 sm:pt-8">
+        <div
+          className={
+            step < 4
+              ? 'grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start'
+              : 'mx-auto max-w-md'
+          }
+        >
           <div
             ref={stepTopRef}
             tabIndex={-1}
-            className="scroll-mt-4 focus:outline-none"
+            className="min-w-0 scroll-mt-4 focus:shadow-none focus:outline-none"
           >
-            <div className="mb-5">
-              <StepIndicator steps={STEPS} current={step} />
-            </div>
-
-            {hasSelection && step < 4 && (
-              <details className="card group mb-5 overflow-hidden lg:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-                  <span className="text-sm font-semibold">
-                    {es.booking.summaryTitle}
-                  </span>
-                  <span className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-                    <span className="truncate">
-                      {[service?.name, doctor?.displayName]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </span>
-                    <svg
-                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </span>
-                </summary>
-                <div className="border-t border-border p-4">
-                  <BookingSummary
-                    service={service}
-                    doctor={doctor}
-                    slot={slot}
-                    timezone={clinic.timezone}
-                    currentStep={step}
-                    onEdit={handleEditStep}
-                    showHeader={false}
-                  />
-                </div>
-              </details>
+            {step < 4 && (
+              <div className="mb-8">
+                <StepIndicator steps={STEPS} current={step} />
+              </div>
             )}
 
             {submitError && (
-              <p role="alert" className="mb-4 text-center text-sm text-destructive">
+              <p
+                role="alert"
+                className="mb-6 border-l-4 border-destructive py-1 pl-4 font-semibold text-destructive"
+              >
                 {submitError}
               </p>
             )}
 
-            <div key={step} className="card step-enter p-5 sm:p-6">
+            <div key={step}>
               {step === 0 && (
                 <ServiceStep
                   services={servicesQuery.data}
                   isLoading={servicesQuery.isLoading}
                   selectedId={service?.id ?? null}
                   onSelect={handleSelectService}
-                  onNext={() => setStep(1)}
-                  onBack={() => navigate('/')}
+                  onNext={handleNext}
+                  onBack={handleBack}
                 />
               )}
 
@@ -284,8 +317,8 @@ export function BookingPage() {
                   isLoading={doctorsQuery.isLoading}
                   selectedId={doctor?.id ?? null}
                   onSelect={handleSelectDoctor}
-                  onNext={() => setStep(2)}
-                  onBack={() => setStep(0)}
+                  onNext={handleNext}
+                  onBack={handleBack}
                 />
               )}
 
@@ -295,20 +328,25 @@ export function BookingPage() {
                   timezone={clinic.timezone}
                   doctorId={doctor.id}
                   serviceId={service.id}
+                  initialSlot={slot}
                   onConfirm={(selected) => {
                     setSlot(selected);
                     setSubmitError(null);
-                    setStep(3);
+                    goToStep(3);
                   }}
-                  onBack={() => setStep(1)}
+                  onBack={handleBack}
                 />
               )}
 
+              {/* Phones have no side column: show the turno before asking for data. */}
+              {step === 3 && <div className="mb-8 lg:hidden">{summary}</div>}
+
               {step === 3 && (
                 <ContactStep
+                  draft={contactDraft}
                   isSubmitting={isSubmitting}
                   onSubmit={handleContactSubmit}
-                  onBack={() => setStep(2)}
+                  onBack={handleBack}
                 />
               )}
 
@@ -326,18 +364,14 @@ export function BookingPage() {
             </div>
           </div>
 
-          <aside className="hidden lg:block">
-            <div className="card sticky top-6 p-5">
-              <BookingSummary
-                service={service}
-                doctor={doctor}
-                slot={slot}
-                timezone={clinic.timezone}
-                currentStep={step}
-                onEdit={handleEditStep}
-              />
-            </div>
-          </aside>
+          {step < 4 && (
+            <aside
+              className="hidden lg:sticky lg:top-8 lg:block"
+              aria-label={es.booking.summaryTitle}
+            >
+              {summary}
+            </aside>
+          )}
         </div>
       </main>
     </div>

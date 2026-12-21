@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
+import type { MutableRefObject } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import type { ContactDetails } from '../../../lib/types';
 import { es } from '../../../i18n/es';
-import { Button } from '../../../components/Button';
+import { StepActions, StepHeading } from '../StepLayout';
 
 const contactSchema = z.object({
   fullName: z.string().trim().min(1, es.booking.errors.fullName).max(160),
@@ -18,21 +20,28 @@ const contactSchema = z.object({
   website: z.string().max(0).default(''),
 });
 
-type ContactFormValues = z.infer<typeof contactSchema>;
+export type ContactFormValues = z.infer<typeof contactSchema>;
 
 interface ContactStepProps {
+  /** What was typed so far, kept by the parent while other steps are open. */
+  draft: MutableRefObject<Partial<ContactFormValues>>;
   onSubmit: (contact: ContactDetails) => void;
   onBack: () => void;
   isSubmitting?: boolean;
 }
 
-const inputClass =
-  'input';
+const inputClass = 'input';
 
-export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactStepProps) {
+export function ContactStep({
+  draft,
+  onSubmit,
+  onBack,
+  isSubmitting = false,
+}: ContactStepProps) {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -42,8 +51,16 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
       email: '',
       consent: false,
       website: '',
+      ...draft.current,
     },
   });
+
+  useEffect(() => {
+    const subscription = watch((values) => {
+      draft.current = values;
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, draft]);
 
   const handleValid = handleSubmit((values) => {
     // A filled honeypot means a bot; pretend success without booking.
@@ -57,18 +74,13 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
 
   return (
     <form className="flex flex-col gap-6" onSubmit={handleValid} noValidate>
-      <div>
-        <h2 className="text-xl font-bold">{es.booking.contactTitle}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {es.booking.contactHint}
-        </p>
-      </div>
+      <StepHeading title={es.booking.contactTitle} hint={es.booking.contactHint} />
 
-      <div className="flex flex-col gap-4">
+      <div className="flex max-w-lg flex-col gap-5">
         <div>
           <label
             htmlFor="fullName"
-            className="mb-1.5 block text-sm font-medium"
+            className="mb-1.5 block font-semibold"
           >
             {es.booking.fullName}
           </label>
@@ -79,17 +91,18 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
             placeholder={es.booking.fullNamePlaceholder}
             className={inputClass}
             aria-invalid={errors.fullName ? true : undefined}
+            aria-describedby={errors.fullName ? 'fullName-error' : undefined}
             {...register('fullName')}
           />
           {errors.fullName && (
-            <p className="mt-1 text-sm text-destructive">
+            <p id="fullName-error" className="mt-1.5 font-semibold text-destructive">
               {errors.fullName.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="phone" className="mb-1.5 block text-sm font-medium">
+          <label htmlFor="phone" className="mb-1.5 block font-semibold">
             {es.booking.phone}
           </label>
           <input
@@ -99,17 +112,18 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
             placeholder={es.booking.phonePlaceholder}
             className={inputClass}
             aria-invalid={errors.phone ? true : undefined}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
             {...register('phone')}
           />
           {errors.phone && (
-            <p className="mt-1 text-sm text-destructive">
+            <p id="phone-error" className="mt-1.5 font-semibold text-destructive">
               {errors.phone.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
+          <label htmlFor="email" className="mb-1.5 block font-semibold">
             {es.booking.email}
           </label>
           <input
@@ -119,10 +133,11 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
             placeholder={es.booking.emailPlaceholder}
             className={inputClass}
             aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? 'email-error' : undefined}
             {...register('email')}
           />
           {errors.email && (
-            <p className="mt-1 text-sm text-destructive">
+            <p id="email-error" className="mt-1.5 font-semibold text-destructive">
               {errors.email.message}
             </p>
           )}
@@ -130,20 +145,19 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
 
         <div>
           <label
-            className={`flex cursor-pointer items-start gap-3 rounded-btn border bg-card p-3 transition-colors duration-200 hover:border-primary/40 ${
-              errors.consent ? 'border-destructive' : 'border-border'
-            }`}
+            className="flex cursor-pointer items-start gap-3 py-2"
           >
             <input
               type="checkbox"
-              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-accent"
+              className="h-6 w-6 shrink-0 cursor-pointer accent-primary"
               aria-invalid={errors.consent ? true : undefined}
+              aria-describedby={errors.consent ? 'consent-error' : undefined}
               {...register('consent')}
             />
-            <span className="text-sm leading-snug">{es.booking.consent}</span>
+            <span>{es.booking.consent}</span>
           </label>
           {errors.consent && (
-            <p className="mt-1 text-sm text-destructive">
+            <p id="consent-error" className="mt-1.5 font-semibold text-destructive">
               {errors.consent.message}
             </p>
           )}
@@ -160,14 +174,12 @@ export function ContactStep({ onSubmit, onBack, isSubmitting = false }: ContactS
         />
       </div>
 
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-        <Button variant="ghost" className="w-full sm:w-auto" type="button" onClick={onBack}>
-          {es.common.back}
-        </Button>
-        <Button className="w-full sm:w-auto" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? es.booking.confirming : es.booking.confirmButton}
-        </Button>
-      </div>
+      <StepActions
+        submit
+        onBack={onBack}
+        nextDisabled={isSubmitting}
+        nextLabel={isSubmitting ? es.booking.confirming : es.booking.confirmButton}
+      />
     </form>
   );
 }

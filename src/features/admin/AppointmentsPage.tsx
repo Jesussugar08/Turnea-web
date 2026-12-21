@@ -6,13 +6,12 @@ import {
   addDaysToKey,
   dateKeyInZone,
   formatDateLong,
-  formatDateShort,
-  formatTime,
 } from '../../lib/format';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
 import { useSession } from '../auth/useSession';
-import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader, StatusBadge } from './ui';
+import { AgendaList } from './AgendaList';
+import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from './ui';
 
 type RangeKey = 'today' | 'week' | 'twoWeeks';
 
@@ -43,8 +42,8 @@ function actionsFor(status: AppointmentStatus): ActionSpec[] {
       ];
     case 'CONFIRMED':
       return [
-        { status: 'COMPLETED', label: es.admin.actionComplete, variant: 'primary' },
-        { status: 'NO_SHOW', label: es.admin.actionNoShow, variant: 'secondary' },
+        { status: 'COMPLETED', label: es.admin.actionComplete, variant: 'secondary' },
+        { status: 'NO_SHOW', label: es.admin.actionNoShow, variant: 'ghost' },
         { status: 'CANCELLED', label: es.admin.actionCancel, variant: 'ghost' },
       ];
     default:
@@ -62,16 +61,13 @@ function AppointmentActions({
   onAction: (status: AppointmentStatus) => void;
 }) {
   const actions = actionsFor(appointment.status);
-  if (actions.length === 0) {
-    return <span className="text-xs text-muted-foreground">—</span>;
-  }
   return (
-    <div className="flex flex-wrap justify-end gap-1.5">
+    <div className="flex flex-wrap items-center gap-1">
       {actions.map((action) => (
         <Button
           key={action.status}
           variant={action.variant}
-          className="px-2.5 py-1.5 text-xs"
+          size="sm"
           disabled={isUpdating}
           onClick={() => onAction(action.status)}
         >
@@ -80,6 +76,18 @@ function AppointmentActions({
       ))}
     </div>
   );
+}
+
+/** Appointments arrive sorted, so consecutive ones share a day. */
+function groupByDay(appointments: AdminAppointment[], timezone: string) {
+  const days: { key: string; appointments: AdminAppointment[] }[] = [];
+  for (const appointment of appointments) {
+    const key = dateKeyInZone(new Date(appointment.startsAt), timezone);
+    const last = days[days.length - 1];
+    if (last?.key === key) last.appointments.push(appointment);
+    else days.push({ key, appointments: [appointment] });
+  }
+  return days;
 }
 
 export function AppointmentsPage() {
@@ -110,6 +118,13 @@ export function AppointmentsPage() {
     },
   });
 
+  const dayTitle = (key: string) => {
+    const date = formatDateLong(`${key}T12:00:00.000Z`, 'UTC');
+    if (key === today) return `${es.admin.today}, ${date}`;
+    if (key === addDaysToKey(today, 1)) return `${es.admin.tomorrow}, ${date}`;
+    return date;
+  };
+
   const isUpdating = (appointment: AdminAppointment) =>
     updateStatus.isPending &&
     updateStatus.variables?.appointment.id === appointment.id;
@@ -125,7 +140,7 @@ export function AppointmentsPage() {
       />
 
       <div
-        className="mb-4 flex flex-wrap gap-2"
+        className="mb-8 flex flex-wrap gap-2"
         role="tablist"
         aria-label={es.admin.appointmentsTitle}
       >
@@ -136,10 +151,10 @@ export function AppointmentsPage() {
             role="tab"
             aria-selected={range === key}
             onClick={() => setRange(key)}
-            className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium shadow-sm transition-colors duration-200 ${
+            className={`min-h-11 cursor-pointer rounded-btn border px-4 font-semibold transition-colors duration-150 ${
               range === key
-                ? 'border-accent bg-accent text-accent-foreground'
-                : 'border-border bg-card text-foreground hover:bg-muted'
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'border-input bg-card hover:border-primary'
             }`}
           >
             {RANGE_LABELS[key]}
@@ -148,7 +163,7 @@ export function AppointmentsPage() {
       </div>
 
       {updateStatus.isError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-4 font-semibold text-destructive">
           {es.admin.updateError}
         </p>
       )}
@@ -163,116 +178,28 @@ export function AppointmentsPage() {
           hint={es.admin.emptyAppointmentsHint}
         />
       ) : (
-        <>
-          {/* Mobile: cards */}
-          <ul className="flex flex-col gap-3 lg:hidden">
-            {appointments.data.map((appointment) => (
-              <li
-                key={appointment.id}
-                className="card p-4"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-semibold">
-                      {formatTime(appointment.startsAt, timezone)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {formatDateLong(appointment.startsAt, timezone)}
-                    </p>
-                  </div>
-                  <StatusBadge status={appointment.status} />
-                </div>
-
-                <p className="mt-3 font-medium">
-                  {appointment.patient.fullName}
-                </p>
-                <a
-                  href={`tel:${appointment.patient.phone}`}
-                  className="text-sm text-muted-foreground hover:underline"
-                >
-                  {appointment.patient.phone}
-                </a>
-                <p className="mt-2 text-sm">
-                  {appointment.service.name} · {appointment.doctor.displayName}
-                </p>
-
-                <div className="mt-3 border-t border-border/60 pt-3">
-                  <AppointmentActions
-                    appointment={appointment}
-                    isUpdating={isUpdating(appointment)}
-                    onAction={(status) => onAction(appointment, status)}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {/* Desktop: table */}
-          <div className="card hidden overflow-x-auto lg:block">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted text-left text-xs uppercase tracking-wider text-muted-foreground">
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {es.admin.tableDateTime}
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {es.admin.tablePatient}
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {es.admin.tableService}
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {es.admin.tableDoctor}
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {es.admin.tableStatus}
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">
-                    {es.admin.tableActions}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {appointments.data.map((appointment) => (
-                  <tr
-                    key={appointment.id}
-                    className="border-b border-border/60 transition-colors last:border-0 hover:bg-muted/40"
-                  >
-                    <td className="whitespace-nowrap px-4 py-3">
-                      <p className="font-semibold">
-                        {formatTime(appointment.startsAt, timezone)}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {formatDateShort(appointment.startsAt, timezone)}
-                      </p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="font-medium">{appointment.patient.fullName}</p>
-                      <a
-                        href={`tel:${appointment.patient.phone}`}
-                        className="text-xs text-muted-foreground hover:underline"
-                      >
-                        {appointment.patient.phone}
-                      </a>
-                    </td>
-                    <td className="px-4 py-3">{appointment.service.name}</td>
-                    <td className="px-4 py-3">{appointment.doctor.displayName}</td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={appointment.status} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <AppointmentActions
-                        appointment={appointment}
-                        isUpdating={isUpdating(appointment)}
-                        onAction={(status) => onAction(appointment, status)}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+        <div className="flex flex-col gap-8">
+          {groupByDay(appointments.data, timezone).map((day) => (
+            <section key={day.key}>
+              <h2 className="mb-3 font-display text-2xl font-bold first-letter:uppercase">
+                {dayTitle(day.key)}
+              </h2>
+              <AgendaList
+                appointments={day.appointments}
+                timezone={timezone}
+                renderActions={(appointment) =>
+                  actionsFor(appointment.status).length > 0 && (
+                    <AppointmentActions
+                      appointment={appointment}
+                      isUpdating={isUpdating(appointment)}
+                      onAction={(status) => onAction(appointment, status)}
+                    />
+                  )
+                }
+              />
+            </section>
+          ))}
+        </div>
       )}
     </div>
   );

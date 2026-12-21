@@ -4,22 +4,13 @@ import { Button } from '../../components/Button';
 import { Spinner } from '../../components/Spinner';
 import type { AppointmentStatus } from '../../lib/types';
 
-export function PageHeader({
-  title,
-  hint,
-  actions,
-}: {
-  title: string;
-  hint?: string;
-  actions?: ReactNode;
-}) {
+export function PageHeader({ title, hint }: { title: string; hint?: string }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-bold">{title}</h1>
-        {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
-      </div>
-      {actions && <div className="w-full sm:w-auto">{actions}</div>}
+    <div className="mb-6">
+      <h1 className="font-display text-4xl font-extrabold leading-none tracking-tight first-letter:uppercase sm:text-5xl">
+        {title}
+      </h1>
+      {hint && <p className="mt-2 text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -35,7 +26,7 @@ export function LoadingBlock() {
 
 export function ErrorBlock({ onRetry }: { onRetry?: () => void }) {
   return (
-    <div className="card p-6 text-center">
+    <div className="border-l-4 border-destructive py-2 pl-4" role="alert">
       <p className="font-semibold">{es.admin.error}</p>
       {onRetry && (
         <Button variant="secondary" className="mt-3" onClick={onRetry}>
@@ -46,11 +37,20 @@ export function ErrorBlock({ onRetry }: { onRetry?: () => void }) {
   );
 }
 
-export function EmptyBlock({ title, hint }: { title: string; hint?: string }) {
+export function EmptyBlock({
+  title,
+  hint,
+  action,
+}: {
+  title: string;
+  hint?: string;
+  action?: ReactNode;
+}) {
   return (
-    <div className="card border-dashed p-8 text-center">
+    <div className="border-l-4 border-border py-2 pl-4">
       <p className="font-semibold">{title}</p>
-      {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-1 text-muted-foreground">{hint}</p>}
+      {action && <div className="mt-2">{action}</div>}
     </div>
   );
 }
@@ -63,19 +63,32 @@ const STATUS_LABELS: Record<AppointmentStatus, string> = {
   NO_SHOW: es.admin.statusNoShow,
 };
 
-const STATUS_CLASSES: Record<AppointmentStatus, string> = {
-  PENDING: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-  CONFIRMED: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
-  CANCELLED: 'bg-red-50 text-red-700 ring-red-600/20',
-  COMPLETED: 'bg-slate-100 text-slate-700 ring-slate-500/20',
-  NO_SHOW: 'bg-orange-50 text-orange-800 ring-orange-600/20',
+/* Hollow = still needs someone to act; filled = settled. */
+const STATUS_DOT: Record<AppointmentStatus, string> = {
+  PENDING: 'border-warning',
+  CONFIRMED: 'border-primary bg-primary',
+  CANCELLED: 'border-destructive bg-destructive',
+  COMPLETED: 'border-muted-foreground bg-muted-foreground',
+  NO_SHOW: 'border-warning bg-warning',
+};
+
+const STATUS_TEXT: Record<AppointmentStatus, string> = {
+  PENDING: 'text-warning',
+  CONFIRMED: 'text-primary',
+  CANCELLED: 'text-destructive',
+  COMPLETED: 'text-muted-foreground',
+  NO_SHOW: 'text-warning',
 };
 
 export function StatusBadge({ status }: { status: AppointmentStatus }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${STATUS_CLASSES[status]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold ${STATUS_TEXT[status]}`}
     >
+      <span
+        aria-hidden="true"
+        className={`h-2.5 w-2.5 rounded-full border-2 ${STATUS_DOT[status]}`}
+      />
       {STATUS_LABELS[status]}
     </span>
   );

@@ -12,16 +12,6 @@ export default {
           soft: color('primary-soft'),
           foreground: color('on-primary'),
         },
-        secondary: {
-          DEFAULT: color('secondary'),
-          foreground: color('on-secondary'),
-        },
-        accent: {
-          DEFAULT: color('accent'),
-          hover: color('accent-hover'),
-          soft: color('accent-soft'),
-          foreground: color('on-accent'),
-        },
         background: color('background'),
         foreground: color('foreground'),
         card: {
@@ -33,6 +23,12 @@ export default {
           foreground: color('muted-foreground'),
         },
         border: color('border'),
+        input: color('input'),
+        warning: color('warning'),
+        ticket: {
+          DEFAULT: color('ticket'),
+          foreground: color('on-ticket'),
+        },
         destructive: {
           DEFAULT: color('destructive'),
           foreground: color('on-destructive'),
@@ -40,24 +36,12 @@ export default {
         ring: color('ring'),
       },
       fontFamily: {
-        sans: [
-          'Atkinson Hyperlegible',
-          'system-ui',
-          '-apple-system',
-          'Segoe UI',
-          'sans-serif',
-        ],
+        sans: ['Sofia Sans', 'system-ui', 'Segoe UI', 'sans-serif'],
+        display: ['Sofia Sans Condensed', 'Arial Narrow', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
-        card: '16px',
-        btn: '10px',
-      },
-      boxShadow: {
-        card: 'var(--shadow-card)',
-        'card-hover': 'var(--shadow-card-hover)',
-      },
-      transitionTimingFunction: {
-        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        sheet: '10px',
+        btn: '6px',
       },
     },
   },

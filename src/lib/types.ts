@@ -134,3 +134,20 @@ export interface AdminService {
   isActive: boolean;
   instructions: string | null;
 }
+
+/** Continuous free time a doctor has left today. */
+export interface FreeGap {
+  startsAt: string;
+  endsAt: string;
+  minutes: number;
+  /** The doctor is free at this moment. */
+  isNow: boolean;
+  /** Services of this doctor that fit, shortest first. */
+  services: { id: string; name: string; durationMinutes: number }[];
+}
+
+export interface AdminAvailability {
+  /** YYYY-MM-DD in clinic local time. */
+  today: string;
+  doctors: { id: string; displayName: string; gaps: FreeGap[] }[];
+}

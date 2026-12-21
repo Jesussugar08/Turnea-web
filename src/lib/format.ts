@@ -9,6 +9,7 @@
 const priceFormatter = new Intl.NumberFormat('es-PA', {
   style: 'currency',
   currency: 'USD',
+  currencyDisplay: 'narrowSymbol',
 });
 
 function partsOf(
@@ -54,6 +55,22 @@ export function formatTime(iso: string, timeZone: string): string {
     hour: 'numeric',
     minute: '2-digit',
   }).format(new Date(iso));
+}
+
+/** Hour of day (0-23) in the clinic timezone. */
+export function hourInZone(iso: string, timeZone: string): number {
+  const { hour } = partsOf(new Date(iso), timeZone, { hour: '2-digit', hourCycle: 'h23' });
+  return Number(hour);
+}
+
+/** "09:05" (24 h) in the clinic timezone, as time inputs expect. */
+export function clockInZone(iso: string, timeZone: string): string {
+  const { hour, minute } = partsOf(new Date(iso), timeZone, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
+  return `${hour}:${(minute ?? '').padStart(2, '0')}`;
 }
 
 /** "$35.00" or "Gratis" when there is no price. */
@@ -126,11 +143,19 @@ export function buildDays(
   return days;
 }
 
-/** Short Spanish weekday label for a Prisma weekday (0 = Sunday). */
-const WEEKDAY_LABELS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+/** Spanish weekday name for a Prisma weekday (0 = Sunday). */
+const WEEKDAY_NAMES = [
+  'domingo',
+  'lunes',
+  'martes',
+  'miércoles',
+  'jueves',
+  'viernes',
+  'sábado',
+];
 
-export function formatWeekday(weekday: number): string {
-  return WEEKDAY_LABELS[weekday] ?? '';
+export function formatWeekdayLong(weekday: number): string {
+  return WEEKDAY_NAMES[weekday] ?? '';
 }
 
 /** Add calendar days to a YYYY-MM-DD key without timezone drift. */

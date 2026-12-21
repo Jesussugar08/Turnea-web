@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
-type Size = 'md' | 'lg';
+type Size = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -9,16 +9,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    'bg-accent text-accent-foreground shadow-sm hover:bg-accent-hover hover:shadow-md active:translate-y-px',
+  primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
   secondary:
-    'border border-primary/30 bg-card text-primary shadow-sm hover:border-primary hover:bg-primary-soft active:translate-y-px',
-  ghost: 'text-primary hover:bg-primary-soft',
+    'border border-input bg-card text-foreground hover:border-primary hover:text-primary',
+  ghost:
+    'text-primary underline-offset-4 hover:underline',
 };
 
 const sizeClasses: Record<Size, string> = {
-  md: 'px-4 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-base',
+  sm: 'min-h-10 px-3 text-sm',
+  md: 'min-h-11 px-5 text-base',
+  lg: 'min-h-12 px-6 text-lg',
 };
 
 export function Button({
@@ -31,7 +32,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-btn font-semibold transition-all duration-200 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-btn font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...rest}
     />
   );
