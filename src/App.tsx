@@ -10,6 +10,11 @@ import { AppointmentsPage } from './features/admin/AppointmentsPage';
 import { DoctorsPage } from './features/admin/DoctorsPage';
 import { ServicesPage } from './features/admin/ServicesPage';
 import { PageHeader } from './features/admin/ui';
+import { ChangePasswordPage } from './features/auth/ChangePasswordPage';
+import { PlatformLayout } from './features/platform/PlatformLayout';
+import { PlatformLoginPage } from './features/platform/PlatformLoginPage';
+import { ClinicsPage } from './features/platform/ClinicsPage';
+import { NewClinicPage } from './features/platform/NewClinicPage';
 
 function PanelNotFound() {
   return (
@@ -30,8 +35,15 @@ export default function App() {
           <Route path="citas" element={<AppointmentsPage />} />
           <Route path="doctores" element={<DoctorsPage />} />
           <Route path="servicios" element={<ServicesPage />} />
+          <Route path="cuenta" element={<ChangePasswordPage />} />
           <Route path="*" element={<PanelNotFound />} />
         </Route>
+      </Route>
+
+      <Route path="/plataforma/entrar" element={<PlatformLoginPage />} />
+      <Route path="/plataforma" element={<PlatformLayout />}>
+        <Route index element={<ClinicsPage />} />
+        <Route path="nueva" element={<NewClinicPage />} />
       </Route>
 
       <Route path="*" element={<HomePage />} />

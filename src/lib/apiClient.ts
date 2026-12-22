@@ -63,7 +63,9 @@ export async function apiFetch<T>(
   if (
     response.status === 401 &&
     retryOnUnauthorized &&
-    !path.startsWith('/api/v1/auth/')
+    !path.startsWith('/api/v1/auth/') &&
+    // Admin sessions have no refresh: they simply end.
+    !path.startsWith('/api/v1/platform/')
   ) {
     if (await tryRefresh()) {
       return apiFetch<T>(path, init, false);

@@ -60,6 +60,8 @@ export interface SessionUser {
   name: string;
   email: string;
   role: 'OWNER' | 'ADMIN' | 'RECEPTION' | 'DOCTOR';
+  /** Signed in with a temporary password that must be replaced first. */
+  mustChangePassword: boolean;
 }
 
 export interface SessionClinic {
@@ -150,4 +152,48 @@ export interface AdminAvailability {
   /** YYYY-MM-DD in clinic local time. */
   today: string;
   doctors: { id: string; displayName: string; gaps: FreeGap[] }[];
+}
+
+// ---------------------------------------------------------------------------
+// Turnea's own admin area (/plataforma)
+// ---------------------------------------------------------------------------
+
+export interface PlatformSession {
+  admin: { name: string; email: string };
+}
+
+export interface PlatformClinic {
+  id: string;
+  name: string;
+  slug: string;
+  phone: string;
+  bookingEnabled: boolean;
+  createdAt: string;
+  owner: { name: string; email: string; mustChangePassword: boolean } | null;
+  doctors: number;
+  services: number;
+  appointments: number;
+}
+
+export interface NewClinicInput {
+  clinic: { name: string; slug: string; phone: string; whatsappNumber?: string; address?: string };
+  owner: { name: string; email: string };
+  services: {
+    name: string;
+    durationMinutes: number;
+    bufferMinutes?: number;
+    priceUsd?: number;
+  }[];
+  doctors: { displayName: string; specialty?: string; services: string[] }[];
+}
+
+export interface NewClinicResult {
+  clinic: { id: string; name: string; slug: string };
+  ownerEmail: string;
+  temporaryPassword: string;
+}
+
+export interface OwnerPasswordReset {
+  email: string;
+  temporaryPassword: string;
 }

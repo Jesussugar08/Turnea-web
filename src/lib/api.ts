@@ -13,13 +13,18 @@ import type {
   AdminWorkingHours,
   AppointmentStatus,
   BookingConfirmation,
+  NewClinicInput,
+  NewClinicResult,
+  OwnerPasswordReset,
+  PlatformClinic,
+  PlatformSession,
   PublicClinic,
   PublicDoctor,
   PublicService,
   Session,
   Slot,
 } from './types';
-import type { LoginInput, PublicBookingInput } from '../shared/schemas';
+import type { LoginInput, PlatformLoginInput, PublicBookingInput } from '../shared/schemas';
 
 function clinicPath(slug: string, suffix = ''): string {
   return `/api/v1/public/clinics/${encodeURIComponent(slug)}${suffix}`;
@@ -177,4 +182,62 @@ export function updateDoctorWorkingHours(
 
 export function fetchAdminServices(): Promise<AdminService[]> {
   return apiFetch<AdminService[]>('/api/v1/admin/services');
+}
+
+// ---------------------------------------------------------------------------
+// Own account
+// ---------------------------------------------------------------------------
+
+export function changePassword(input: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<void> {
+  return apiFetch<void>('/api/v1/auth/change-password', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Turnea's own admin area
+// ---------------------------------------------------------------------------
+
+export function platformLogin(input: PlatformLoginInput): Promise<PlatformSession> {
+  return apiFetch<PlatformSession>('/api/v1/platform/login', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export function platformLogout(): Promise<void> {
+  return apiFetch<void>('/api/v1/platform/logout', { method: 'POST' });
+}
+
+export function fetchPlatformSession(): Promise<PlatformSession> {
+  return apiFetch<PlatformSession>('/api/v1/platform/me');
+}
+
+export function fetchPlatformClinics(): Promise<PlatformClinic[]> {
+  return apiFetch<PlatformClinic[]>('/api/v1/platform/clinics');
+}
+
+export function createPlatformClinic(input: NewClinicInput): Promise<NewClinicResult> {
+  return apiFetch<NewClinicResult>('/api/v1/platform/clinics', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export function resetOwnerPassword(clinicId: string): Promise<OwnerPasswordReset> {
+  return apiFetch<OwnerPasswordReset>(
+    `/api/v1/platform/clinics/${encodeURIComponent(clinicId)}/owner-password`,
+    { method: 'POST' },
+  );
+}
+
+export function setClinicBooking(clinicId: string, bookingEnabled: boolean): Promise<void> {
+  return apiFetch<void>(`/api/v1/platform/clinics/${encodeURIComponent(clinicId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ bookingEnabled }),
+  });
 }

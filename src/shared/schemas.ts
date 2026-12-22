@@ -26,6 +26,31 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 export type LoginInput = z.infer<typeof loginSchema>;
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Escribe tu contraseña actual'),
+    newPassword: z
+      .string()
+      .min(10, 'Usa al menos 10 caracteres')
+      .max(72, 'Usa como máximo 72 caracteres'),
+  })
+  .refine((v) => v.newPassword !== v.currentPassword, {
+    path: ['newPassword'],
+    message: 'La nueva contraseña debe ser distinta de la actual',
+  });
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+/** Turnea's own admins: password and the code from their authenticator app. */
+export const platformLoginSchema = z.object({
+  email: z.string().trim().email('Escribe un correo válido'),
+  password: z.string().min(1, 'Escribe tu contraseña'),
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Escribe los 6 dígitos de tu app'),
+});
+export type PlatformLoginInput = z.infer<typeof platformLoginSchema>;
+
 
 export const forgotPasswordSchema = z.object({
   email: z.string().trim().email(),

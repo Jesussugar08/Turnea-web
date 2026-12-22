@@ -7,6 +7,7 @@ import { useLogout, useSession } from '../auth/useSession';
 import {
   CalendarIcon,
   ExternalIcon,
+  KeyIcon,
   LogoutIcon,
   OverviewIcon,
   ServicesIcon,
@@ -86,6 +87,13 @@ export function PanelLayout() {
         <div className="mt-4 border-t border-white/25 px-3 pt-4">
           <p className="truncate font-semibold">{user.name}</p>
           <p className="text-sm text-white/85">{ROLE_LABELS[user.role]}</p>
+          <Link
+            to="/panel/cuenta"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"
+          >
+            <KeyIcon className="h-5 w-5" />
+            {es.account.link}
+          </Link>
           <button
             type="button"
             className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold underline-offset-4 hover:underline disabled:opacity-50"
@@ -105,14 +113,23 @@ export function PanelLayout() {
             <Link to="/panel" aria-label={es.app.name}>
               <Wordmark className="text-2xl" />
             </Link>
-            <button
-              type="button"
-              className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-4 hover:underline disabled:opacity-50"
-              onClick={handleLogout}
-              disabled={logout.isPending}
-            >
-              {es.common.logout}
-            </button>
+            <div className="flex items-center gap-4">
+              <Link
+                to="/panel/cuenta"
+                aria-label={es.account.link}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center"
+              >
+                <KeyIcon className="h-6 w-6" />
+              </Link>
+              <button
+                type="button"
+                className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-4 hover:underline disabled:opacity-50"
+                onClick={handleLogout}
+                disabled={logout.isPending}
+              >
+                {es.common.logout}
+              </button>
+            </div>
           </div>
           <nav className="grid grid-cols-4 px-1" aria-label={es.admin.panel}>
             {NAV_ITEMS.map(({ to, label, end }) => (
