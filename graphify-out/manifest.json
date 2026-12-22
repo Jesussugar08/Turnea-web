@@ -18,15 +18,15 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1797883101.3334463,
-    "seen": 1797885486.310227,
-    "ast_hash": "879751142925e274b768aaa351a4bbcb",
+    "mtime": 1797888263.8538363,
+    "seen": 1797888265.178381,
+    "ast_hash": "eebe8ef8aeab71a81cbf736a448773dc",
     "semantic_hash": ""
   },
   "src/components/Button.tsx": {
-    "mtime": 1797882978.7487788,
-    "seen": 1797885486.310227,
-    "ast_hash": "b88f72db9c1880da42ec116ed4ac48a8",
+    "mtime": 1797888263.8548386,
+    "seen": 1797888265.178381,
+    "ast_hash": "73ebfb039fd793f11c262dab58d8a0c6",
     "semantic_hash": ""
   },
   "src/components/Spinner.tsx": {
@@ -36,39 +36,39 @@
     "semantic_hash": ""
   },
   "src/components/Wordmark.tsx": {
-    "mtime": 1797883199.4080267,
-    "seen": 1797885486.310227,
-    "ast_hash": "4d2f9708c96b9b13fe9334d5d5e4023d",
+    "mtime": 1797888263.8578384,
+    "seen": 1797888265.178381,
+    "ast_hash": "bf42c433c608f3740c20eb75588b2872",
     "semantic_hash": ""
   },
   "src/features/admin/AppointmentsPage.tsx": {
-    "mtime": 1797883102.1659458,
-    "seen": 1797885486.310227,
-    "ast_hash": "907aadb87604fd73ada4bce688362184",
+    "mtime": 1797888263.8598373,
+    "seen": 1797888265.178381,
+    "ast_hash": "27ea2421a88416d80e84af97d3fd682a",
     "semantic_hash": ""
   },
   "src/features/admin/DoctorsPage.tsx": {
-    "mtime": 1797883102.1659458,
-    "seen": 1797885486.310227,
-    "ast_hash": "9ca63e41acdb4a740d37c4cdea6316ba",
+    "mtime": 1797888263.8618383,
+    "seen": 1797888265.178381,
+    "ast_hash": "bb506137a8b5aa44957d8488c73033c9",
     "semantic_hash": ""
   },
   "src/features/admin/OverviewPage.tsx": {
-    "mtime": 1797885444.70126,
-    "seen": 1797885486.310227,
-    "ast_hash": "f2b155db8b84c066e65df2425ebf5575",
+    "mtime": 1797888263.8638368,
+    "seen": 1797888265.178381,
+    "ast_hash": "c86d07f4544e1c596acf52c658909af1",
     "semantic_hash": ""
   },
   "src/features/admin/PanelLayout.tsx": {
-    "mtime": 1797883101.7676203,
-    "seen": 1797885486.310227,
-    "ast_hash": "e04f5ebf9c43614773985c12eaae937b",
+    "mtime": 1797888263.8653529,
+    "seen": 1797888265.178381,
+    "ast_hash": "899a0e34fa93f360815190eb32a01670",
     "semantic_hash": ""
   },
   "src/features/admin/ServicesPage.tsx": {
-    "mtime": 1797883100.2731729,
-    "seen": 1797885486.310227,
-    "ast_hash": "8bb27448d8566568484a5350bab8f4e2",
+    "mtime": 1797888263.8663523,
+    "seen": 1797888265.178381,
+    "ast_hash": "ae67a9b2a64515994fd77e5ad09cd54d",
     "semantic_hash": ""
   },
   "src/features/admin/icons.tsx": {
@@ -78,15 +78,15 @@
     "semantic_hash": ""
   },
   "src/features/admin/ui.tsx": {
-    "mtime": 1797883100.2081742,
-    "seen": 1797885486.310227,
-    "ast_hash": "9ccc6573540f681fd578418a102b561f",
+    "mtime": 1797888263.8691015,
+    "seen": 1797888265.178381,
+    "ast_hash": "558193181c1eea169493ec34faeb1ffa",
     "semantic_hash": ""
   },
   "src/features/auth/LoginPage.tsx": {
-    "mtime": 1797883101.7666247,
-    "seen": 1797885486.310227,
-    "ast_hash": "33ae3befa49f23b1bca1f7c3637aa4a9",
+    "mtime": 1797900728.4369428,
+    "seen": 1797900925.2377048,
+    "ast_hash": "f1040af3012f666e5e0e18b8e90f87a3",
     "semantic_hash": ""
   },
   "src/features/auth/ProtectedRoute.tsx": {
@@ -102,63 +102,63 @@
     "semantic_hash": ""
   },
   "src/features/booking/BookingPage.tsx": {
-    "mtime": 1797885061.5197098,
-    "seen": 1797885486.310227,
-    "ast_hash": "c2cc2ab27f88b15d2fb1b09ff005c6b2",
+    "mtime": 1797888263.8711023,
+    "seen": 1797888265.178381,
+    "ast_hash": "ed989280595026e3416c776bfec1cc11",
     "semantic_hash": ""
   },
   "src/features/booking/StepIndicator.tsx": {
-    "mtime": 1797882978.8168135,
-    "seen": 1797885486.310227,
-    "ast_hash": "c42b7500010c04b4b6f3f133d8498d8a",
+    "mtime": 1797888263.874102,
+    "seen": 1797888265.178381,
+    "ast_hash": "5a3fc97cd884cb6356ac086b114ee1a1",
     "semantic_hash": ""
   },
   "src/features/booking/steps/ConfirmationStep.tsx": {
-    "mtime": 1797883101.7666247,
-    "seen": 1797885486.310227,
-    "ast_hash": "edf822dd9da37398707ae0f870d6cb21",
+    "mtime": 1797888263.8761036,
+    "seen": 1797888265.178381,
+    "ast_hash": "80f238bd821b7742b04bb69c0665a9c9",
     "semantic_hash": ""
   },
   "src/features/booking/steps/ContactStep.tsx": {
-    "mtime": 1797885061.5207071,
-    "seen": 1797885486.310227,
-    "ast_hash": "3e311208cf5dc33838fef456c82fcee7",
+    "mtime": 1797888263.8771036,
+    "seen": 1797888265.178381,
+    "ast_hash": "3b27d9ea3d471d5bcf4d524a93f1e303",
     "semantic_hash": ""
   },
   "src/features/booking/steps/DoctorStep.tsx": {
-    "mtime": 1797882978.916811,
-    "seen": 1797885486.310227,
-    "ast_hash": "d934fc1bbeb2bfa98f3c903b489b4931",
+    "mtime": 1797888263.878103,
+    "seen": 1797888265.178381,
+    "ast_hash": "bce01eccd61b94419300f942e2280ad0",
     "semantic_hash": ""
   },
   "src/features/booking/steps/ServiceStep.tsx": {
-    "mtime": 1797882978.8848107,
-    "seen": 1797885486.310227,
-    "ast_hash": "632659f463cdb4743c84a8608a98a349",
+    "mtime": 1797888263.8791032,
+    "seen": 1797888265.178381,
+    "ast_hash": "827ee062ac1129d7e6d11f57fb6daee4",
     "semantic_hash": ""
   },
   "src/features/booking/steps/SlotStep.tsx": {
-    "mtime": 1797885061.5207071,
-    "seen": 1797885486.310227,
-    "ast_hash": "ee7160e8cfeec226aca53b175cba67d8",
+    "mtime": 1797888263.880105,
+    "seen": 1797888265.178381,
+    "ast_hash": "b90cc535ebf26792c800b195140d658d",
     "semantic_hash": ""
   },
   "src/i18n/es.ts": {
-    "mtime": 1797887470.4862907,
-    "seen": 1797887492.9101005,
-    "ast_hash": "0ccae7dbb43717d4dd602147b0aff134",
+    "mtime": 1797900728.472972,
+    "seen": 1797900925.2377048,
+    "ast_hash": "b38e90ce74a1766fd039aa87aac77c7f",
     "semantic_hash": ""
   },
   "src/index.css": {
-    "mtime": 1797885061.52171,
-    "seen": 1797885486.310227,
-    "ast_hash": "a4b1b9deb8a2ae582baa3c0151cf0a3b",
+    "mtime": 1797888263.8831027,
+    "seen": 1797888265.178381,
+    "ast_hash": "e26976c55b745ab3fc5bf81efebd8051",
     "semantic_hash": ""
   },
   "src/lib/api.ts": {
-    "mtime": 1797887470.4852908,
-    "seen": 1797887492.9101005,
-    "ast_hash": "89912047a72fa834d3b83f5db0c5b3af",
+    "mtime": 1797888263.8841016,
+    "seen": 1797888265.178381,
+    "ast_hash": "f20d8f97baeac14629b90d2b0806e703",
     "semantic_hash": ""
   },
   "src/lib/apiClient.ts": {
@@ -168,15 +168,15 @@
     "semantic_hash": ""
   },
   "src/lib/format.ts": {
-    "mtime": 1797887470.4852908,
-    "seen": 1797887492.9101005,
-    "ast_hash": "8ffd102f9aeeb4f19837d45893b4aa81",
+    "mtime": 1797888263.8861032,
+    "seen": 1797888265.178381,
+    "ast_hash": "b52b5cb0f31add47a5026b79fa97a010",
     "semantic_hash": ""
   },
   "src/lib/types.ts": {
-    "mtime": 1797885439.7735472,
-    "seen": 1797885486.310227,
-    "ast_hash": "fbb33d784ee250186ff1dc6ef551f7c7",
+    "mtime": 1797888263.8881059,
+    "seen": 1797888265.178381,
+    "ast_hash": "9d9b90840ba1c8148c30435272c2eece",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "tailwind.config.js": {
-    "mtime": 1797883134.115499,
-    "seen": 1797885486.310227,
-    "ast_hash": "fcaaca07f61af955c8caf77895da2b80",
+    "mtime": 1797888263.889104,
+    "seen": 1797888265.178381,
+    "ast_hash": "d32cb96ebf0c5fe29cff3f5ab66b858b",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -222,21 +222,21 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797883274.8595653,
-    "seen": 1797885486.310227,
-    "ast_hash": "015bc9a90f5945b23f203b648b92bcb1",
+    "mtime": 1797888263.8288288,
+    "seen": 1797888265.178381,
+    "ast_hash": "1639146bfbcf774a87ab28cde7485e0c",
     "semantic_hash": ""
   },
   "design-system/turnea/MASTER.md": {
-    "mtime": 1797883226.3178346,
-    "seen": 1797885486.310227,
-    "ast_hash": "8b1e08bfe61a3495f59170ee37e75be9",
+    "mtime": 1797888263.8328292,
+    "seen": 1797888265.178381,
+    "ast_hash": "5d82805341700260467d11d54408e03d",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797883199.409023,
-    "seen": 1797885486.310227,
-    "ast_hash": "af8fe6ced6379472f167c6280a41ba30",
+    "mtime": 1797888263.850838,
+    "seen": 1797888265.178381,
+    "ast_hash": "1c3af207dd4300af60da007b6172f728",
     "semantic_hash": ""
   },
   "src/components/Skeleton.tsx": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/features/booking/BookingSummary.tsx": {
-    "mtime": 1797885061.52171,
-    "seen": 1797885486.310227,
-    "ast_hash": "ab221b68ba67ec450eddf8492b365cfd",
+    "mtime": 1797888263.8731046,
+    "seen": 1797888265.178381,
+    "ast_hash": "504a8d9830e8bd2ce7cedcb781194e4b",
     "semantic_hash": ""
   },
   "src/lib/calendar.ts": {
@@ -264,51 +264,51 @@
     "semantic_hash": ""
   },
   "src/features/admin/WorkingHoursEditor.tsx": {
-    "mtime": 1797883199.411024,
-    "seen": 1797885486.310227,
-    "ast_hash": "13fbe4dea0c0fea0f6bfaf02384e2ffc",
+    "mtime": 1797888263.868102,
+    "seen": 1797888265.178381,
+    "ast_hash": "a6502d7918a5a52a27080c884454a4b0",
     "semantic_hash": ""
   },
   "src/components/Ticket.tsx": {
-    "mtime": 1797882978.6822524,
-    "seen": 1797885486.310227,
-    "ast_hash": "55216c96642b3bd5ccfd4b618c94dd82",
+    "mtime": 1797888263.8558373,
+    "seen": 1797888266.430743,
+    "ast_hash": "10c3bdea87fe3195d20d8a9e9c6eaccc",
     "semantic_hash": ""
   },
   "src/components/TimeText.tsx": {
-    "mtime": 1797883199.4080267,
-    "seen": 1797885486.310227,
-    "ast_hash": "5e4a90a14e27023fde43b9137a482fa1",
+    "mtime": 1797888263.8568387,
+    "seen": 1797888266.430743,
+    "ast_hash": "623c2e99d8e22d48e6a92abc61ffc4d6",
     "semantic_hash": ""
   },
   "src/features/admin/AgendaList.tsx": {
-    "mtime": 1797883199.4100246,
-    "seen": 1797885486.310227,
-    "ast_hash": "ca8e53c692189461ccca6be0c3af9a3e",
+    "mtime": 1797888263.8588364,
+    "seen": 1797888266.430743,
+    "ast_hash": "bd8d5e80b8319d890a140ff3806931be",
     "semantic_hash": ""
   },
   "src/features/admin/FreeSpaces.tsx": {
-    "mtime": 1797887470.4862907,
-    "seen": 1797887492.9101005,
-    "ast_hash": "bbe40ee9b7ba1d3c9f80cff3f28af232",
-    "semantic_hash": ""
-  },
-  "src/features/booking/StepLayout.tsx": {
-    "mtime": 1797882978.8508132,
-    "seen": 1797885486.310227,
-    "ast_hash": "32d5ae9dcdb3736c6d32a3c3c935a248",
-    "semantic_hash": ""
-  },
-  "src/features/home/HomePage.tsx": {
-    "mtime": 1797882978.7818117,
-    "seen": 1797885486.310227,
-    "ast_hash": "9849fbfb0c23f8874f5fce23737bedc0",
+    "mtime": 1797888263.8628378,
+    "seen": 1797888266.430743,
+    "ast_hash": "f5111f9e5c1a32e290a9e6df56e8a9a2",
     "semantic_hash": ""
   },
   "src/features/admin/WalkInForm.tsx": {
-    "mtime": 1797887470.379983,
-    "seen": 1797887492.9101005,
-    "ast_hash": "49b649e6a6b2ac8bd28fcb57aa085b15",
+    "mtime": 1797888263.867094,
+    "seen": 1797888266.430743,
+    "ast_hash": "2072b8fc86a33df49c0eace586fb7ff8",
+    "semantic_hash": ""
+  },
+  "src/features/booking/StepLayout.tsx": {
+    "mtime": 1797888263.8751028,
+    "seen": 1797888266.430743,
+    "ast_hash": "8c889d6cfc10d38fc3f4a74c4559f66d",
+    "semantic_hash": ""
+  },
+  "src/features/home/HomePage.tsx": {
+    "mtime": 1797888263.8811033,
+    "seen": 1797888266.430743,
+    "ast_hash": "abab30a4dc7c72a15b2e0e5b8da67c0d",
     "semantic_hash": ""
   },
   "package-lock.json": {

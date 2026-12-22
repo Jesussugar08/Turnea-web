@@ -99,7 +99,6 @@ export const es = {
     passwordPlaceholder: 'Tu contraseña',
     submit: 'Entrar',
     submitting: 'Entrando…',
-    demoHint: 'Demo: owner@sonrisa.test / demo1234',
     invalid: 'Correo o contraseña incorrectos.',
     genericError: 'No se pudo iniciar sesión. Intenta de nuevo.',
     backToPublic: 'Volver al sitio público',

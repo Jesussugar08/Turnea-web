@@ -1,7 +1,7 @@
 # Graph Report - Turnea_web  (2026-12-21)
 
 ## Corpus Check
-- 51 files · ~14,250 words
+- 51 files · ~14,251 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0b896743`
+- Built from commit: `3bfa06f4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,14 +33,14 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `BookingPage()` - 24 edges
-2. `es` - 23 edges
-3. `Button()` - 23 edges
+2. `Button()` - 23 edges
+3. `es` - 23 edges
 4. `apiFetch()` - 23 edges
-5. `AppointmentsPage()` - 19 edges
-6. `react` - 19 edges
-7. `formatTime()` - 16 edges
-8. `OverviewPage()` - 16 edges
-9. `SlotStep()` - 16 edges
+5. `react` - 19 edges
+6. `AppointmentsPage()` - 19 edges
+7. `OverviewPage()` - 16 edges
+8. `SlotStep()` - 16 edges
+9. `formatTime()` - 16 edges
 10. `compilerOptions` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -48,12 +48,12 @@
   README.md → src/lib/apiClient.ts
 - `FreeSpaces()` --indirect_call--> `fetchAvailability()`  [INFERRED]
   src/features/admin/FreeSpaces.tsx → src/lib/api.ts
+- `OverviewPage()` --indirect_call--> `fetchOverview()`  [INFERRED]
+  src/features/admin/OverviewPage.tsx → src/lib/api.ts
+- `ServicesPage()` --indirect_call--> `fetchAdminServices()`  [INFERRED]
+  src/features/admin/ServicesPage.tsx → src/lib/api.ts
 - `WalkInForm()` --indirect_call--> `createStaffAppointment()`  [INFERRED]
   src/features/admin/WalkInForm.tsx → src/lib/api.ts
-- `handleContactSubmit()` --calls--> `createPublicBooking()`  [EXTRACTED]
-  src/features/booking/BookingPage.tsx → src/lib/api.ts
-- `useLogout()` --indirect_call--> `logout()`  [INFERRED]
-  src/features/auth/useSession.ts → src/lib/api.ts
 
 ## Import Cycles
 - None detected.

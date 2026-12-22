@@ -116,10 +116,6 @@ export function LoginPage() {
               {login.isPending ? es.auth.submitting : es.auth.submit}
             </Button>
           </form>
-
-          <p className="mt-6 text-sm text-muted-foreground">
-            {es.auth.demoHint}
-          </p>
         </div>
       </main>
     </div>
