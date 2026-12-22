@@ -1,9 +1,9 @@
 {
   "0": "package.json",
-  "1": "AppointmentsPage.tsx",
-  "2": "PanelLayout.tsx",
+  "1": "OverviewPage.tsx",
+  "2": "App.tsx",
   "3": "schemas.ts",
-  "4": "SlotStep.tsx",
+  "4": "AppointmentsPage.tsx",
   "5": "BookingPage.tsx",
   "6": "apiFetch",
   "7": "enums.ts",
@@ -12,7 +12,8 @@
   "10": "tailwind.config.js",
   "11": "WalkInForm.tsx",
   "12": "postcss.config.js",
+  "13": "calendar.ts",
   "14": "AGENTS.md",
-  "15": "LoginPage.tsx",
+  "15": "zod",
   "16": "Turnea Web"
 }

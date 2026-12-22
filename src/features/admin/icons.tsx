@@ -91,3 +91,12 @@ export function PhoneIcon({ className, ...rest }: IconProps) {
     </svg>
   );
 }
+
+export function SearchIcon({ className, ...rest }: IconProps) {
+  return (
+    <svg className={className} {...base} {...rest}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m20 20-4.4-4.4" />
+    </svg>
+  );
+}

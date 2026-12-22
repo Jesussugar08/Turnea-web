@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/features/admin/AppointmentsPage.tsx": {
-    "mtime": 1797888263.8598373,
-    "seen": 1797888265.178381,
-    "ast_hash": "27ea2421a88416d80e84af97d3fd682a",
+    "mtime": 1797901501.5506134,
+    "seen": 1797901577.797266,
+    "ast_hash": "c1268d298f4b7023d4b0ae102a52736e",
     "semantic_hash": ""
   },
   "src/features/admin/DoctorsPage.tsx": {
@@ -72,15 +72,15 @@
     "semantic_hash": ""
   },
   "src/features/admin/icons.tsx": {
-    "mtime": 1796755619.2894847,
-    "seen": 1796838295.6325812,
-    "ast_hash": "2ebefca241f2237370e7afa86005b577",
+    "mtime": 1797901407.5714364,
+    "seen": 1797901577.797266,
+    "ast_hash": "3eb1bd929b94d1e1f25157ccee214e82",
     "semantic_hash": ""
   },
   "src/features/admin/ui.tsx": {
-    "mtime": 1797888263.8691015,
-    "seen": 1797888265.178381,
-    "ast_hash": "558193181c1eea169493ec34faeb1ffa",
+    "mtime": 1797901407.5396523,
+    "seen": 1797901577.797266,
+    "ast_hash": "0a324f6f0045e5345d193162e235dfbc",
     "semantic_hash": ""
   },
   "src/features/auth/LoginPage.tsx": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/i18n/es.ts": {
-    "mtime": 1797900728.472972,
-    "seen": 1797900925.2377048,
-    "ast_hash": "b38e90ce74a1766fd039aa87aac77c7f",
+    "mtime": 1797901399.7848136,
+    "seen": 1797901577.797266,
+    "ast_hash": "fcfec95cbe8356effd7e829d12c136e7",
     "semantic_hash": ""
   },
   "src/index.css": {
@@ -309,6 +309,12 @@
     "mtime": 1797888263.8811033,
     "seen": 1797888266.430743,
     "ast_hash": "abab30a4dc7c72a15b2e0e5b8da67c0d",
+    "semantic_hash": ""
+  },
+  "src/features/admin/appointmentFilters.ts": {
+    "mtime": 1797901501.5712402,
+    "seen": 1797901577.797266,
+    "ast_hash": "190ecbcd553833ece2f3f04a33b673c6",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -55,7 +55,7 @@ export function EmptyBlock({
   );
 }
 
-const STATUS_LABELS: Record<AppointmentStatus, string> = {
+export const STATUS_LABELS: Record<AppointmentStatus, string> = {
   PENDING: es.admin.statusPending,
   CONFIRMED: es.admin.statusConfirmed,
   CANCELLED: es.admin.statusCancelled,
