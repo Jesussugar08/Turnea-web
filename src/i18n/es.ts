@@ -76,7 +76,6 @@ export const es = {
     copiedToken: 'Código copiado',
     addToCalendar: 'Agregar al calendario',
     bookAnother: 'Reservar otra cita',
-    backToHome: 'Volver al inicio',
     bookingDisabled: 'Esta clínica no acepta reservas en línea por ahora.',
     clinicNotFound: 'No encontramos esta clínica.',
     errors: {

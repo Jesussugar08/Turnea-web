@@ -14,7 +14,8 @@ export function StepHeading({ title, hint }: { title: string; hint?: string }) {
 }
 
 interface StepActionsProps {
-  onBack: () => void;
+  /** Leave out to hide the back button, as on the first step. */
+  onBack?: () => void;
   onNext?: () => void;
   nextLabel?: string;
   nextDisabled?: boolean;
@@ -32,11 +33,13 @@ export function StepActions({
 }: StepActionsProps) {
   return (
     <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-2 border-t border-border bg-background px-4 py-3 sm:static sm:mx-0 sm:justify-between sm:border-0 sm:p-0">
-      <Button variant="ghost" className="px-3 sm:-ml-3" onClick={onBack}>
-        {es.common.back}
-      </Button>
+      {onBack && (
+        <Button variant="ghost" className="px-3 sm:-ml-3" onClick={onBack}>
+          {es.common.back}
+        </Button>
+      )}
       <Button
-        className="flex-1 sm:min-w-44 sm:flex-none"
+        className="flex-1 sm:ml-auto sm:min-w-44 sm:flex-none"
         type={submit ? 'submit' : 'button'}
         onClick={onNext}
         disabled={nextDisabled}

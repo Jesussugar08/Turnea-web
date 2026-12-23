@@ -1,7 +1,7 @@
-# Graph Report - Turnea_web  (2026-12-21)
+# Graph Report - Turnea_web  (2026-12-23)
 
 ## Corpus Check
-- 59 files · ~18,977 words
+- 59 files · ~19,020 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e3c59653`
+- Built from commit: `4dd60f51`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -50,12 +50,12 @@
   README.md → src/lib/apiClient.ts
 - `AppointmentsPage()` --indirect_call--> `fetchAdminDoctors()`  [INFERRED]
   src/features/admin/AppointmentsPage.tsx → src/lib/api.ts
-- `App()` --calls--> `AppointmentsPage()`  [EXTRACTED]
-  src/App.tsx → src/features/admin/AppointmentsPage.tsx
-- `App()` --calls--> `DoctorsPage()`  [EXTRACTED]
-  src/App.tsx → src/features/admin/DoctorsPage.tsx
-- `App()` --calls--> `OverviewPage()`  [EXTRACTED]
-  src/App.tsx → src/features/admin/OverviewPage.tsx
+- `App()` --calls--> `BookingPage()`  [EXTRACTED]
+  src/App.tsx → src/features/booking/BookingPage.tsx
+- `BookingPage()` --calls--> `Button()`  [EXTRACTED]
+  src/features/booking/BookingPage.tsx → src/components/Button.tsx
+- `BookingPage()` --calls--> `Spinner()`  [EXTRACTED]
+  src/features/booking/BookingPage.tsx → src/components/Spinner.tsx
 
 ## Import Cycles
 - None detected.

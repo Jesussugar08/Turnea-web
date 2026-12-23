@@ -10,7 +10,8 @@ interface ServiceStepProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onNext: () => void;
-  onBack: () => void;
+  /** Only while changing the service from a later step. */
+  onBack?: () => void;
 }
 
 export function ServiceStep({

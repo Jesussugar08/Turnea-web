@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import {
   createPublicBooking,
   fetchDoctors,
@@ -49,7 +49,6 @@ interface EditSession {
 
 export function BookingPage() {
   const { slug = '' } = useParams();
-  const navigate = useNavigate();
 
   const [step, setStep] = useState(0);
   const [service, setService] = useState<PublicService | null>(null);
@@ -131,9 +130,6 @@ export function BookingPage() {
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
         <Wordmark />
         <p className="font-semibold">{es.booking.bookingDisabled}</p>
-        <Link to="/">
-          <Button variant="secondary">{es.booking.backToHome}</Button>
-        </Link>
       </main>
     );
   }
@@ -244,8 +240,8 @@ export function BookingPage() {
       setEditing(null);
       return;
     }
-    if (step === 0) navigate('/');
-    else setStep(step - 1);
+    // The first step has no back: a patient stays on their clinic's page.
+    if (step > 0) setStep(step - 1);
   };
 
   const summary = (
@@ -264,9 +260,8 @@ export function BookingPage() {
     <div className="min-h-screen">
       <header className="bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/" aria-label={es.app.name} className="shrink-0">
-            <Wordmark className="text-2xl" />
-          </Link>
+          {/* Not a link: patients of a clinic should not land on Turnea's own site. */}
+          <Wordmark className="shrink-0 text-2xl" />
           <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
         </div>
       </header>
@@ -307,7 +302,7 @@ export function BookingPage() {
                   selectedId={service?.id ?? null}
                   onSelect={handleSelectService}
                   onNext={handleNext}
-                  onBack={handleBack}
+                  onBack={editing ? handleBack : undefined}
                 />
               )}
 
