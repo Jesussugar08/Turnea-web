@@ -123,7 +123,7 @@ export interface AdminDoctor {
   photoUrl: string | null;
   isBookable: boolean;
   workingHours: AdminWorkingHours[];
-  services: { id: string; name: string }[];
+  services: { id: string; name: string; isActive: boolean }[];
 }
 
 export interface AdminService {

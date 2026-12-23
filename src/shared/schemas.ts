@@ -229,3 +229,44 @@ export const reportRangeSchema = z.object({
   to: z.coerce.date(),
 });
 export type ReportRange = z.infer<typeof reportRangeSchema>;
+
+// ---------------------------------------------------------------------------
+// The clinic's own services and doctors, edited from its panel
+// ---------------------------------------------------------------------------
+
+/** Optional text: blank clears it (null). */
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .nullable()
+    .transform((value) => (value ? value : null));
+
+export const serviceCreateSchema = z.object({
+  name: z.string().trim().min(1, 'Escribe el nombre').max(120),
+  description: optionalText(500).optional(),
+  durationMinutes: z.number().int().min(5, 'Mínimo 5 minutos').max(480, 'Máximo 8 horas'),
+  bufferMinutes: z.number().int().min(0).max(120, 'Máximo 120 minutos').optional(),
+  /** null or left out: free. */
+  priceUsd: z.number().min(0).max(100_000).nullable().optional(),
+  instructions: optionalText(500).optional(),
+});
+export type ServiceCreateInput = z.infer<typeof serviceCreateSchema>;
+
+export const serviceUpdateSchema = serviceCreateSchema
+  .partial()
+  .extend({ isActive: z.boolean().optional() });
+export type ServiceUpdateInput = z.infer<typeof serviceUpdateSchema>;
+
+export const doctorCreateSchema = z.object({
+  displayName: z.string().trim().min(1, 'Escribe el nombre').max(120),
+  specialty: optionalText(120).optional(),
+  serviceIds: z.array(z.string().min(1).max(40)).max(100),
+});
+export type DoctorCreateInput = z.infer<typeof doctorCreateSchema>;
+
+export const doctorUpdateSchema = doctorCreateSchema
+  .partial()
+  .extend({ isBookable: z.boolean().optional() });
+export type DoctorUpdateInput = z.infer<typeof doctorUpdateSchema>;

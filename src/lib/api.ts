@@ -184,6 +184,56 @@ export function fetchAdminServices(): Promise<AdminService[]> {
   return apiFetch<AdminService[]>('/api/v1/admin/services');
 }
 
+/** Blank text and a null price clear the field; a null price means free. */
+export interface ServiceInput {
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  bufferMinutes: number;
+  priceUsd: number | null;
+  instructions: string | null;
+}
+
+export function createService(input: ServiceInput): Promise<AdminService> {
+  return apiFetch<AdminService>('/api/v1/admin/services', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export function updateService(
+  id: string,
+  input: Partial<ServiceInput> & { isActive?: boolean },
+): Promise<AdminService> {
+  return apiFetch<AdminService>(`/api/v1/admin/services/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(input),
+  });
+}
+
+export interface DoctorInput {
+  displayName: string;
+  specialty: string | null;
+  serviceIds: string[];
+}
+
+export function createDoctor(input: DoctorInput): Promise<AdminDoctor> {
+  return apiFetch<AdminDoctor>('/api/v1/admin/doctors', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export function updateDoctor(
+  id: string,
+  input: Partial<DoctorInput> & { isBookable?: boolean },
+): Promise<AdminDoctor> {
+  return apiFetch<AdminDoctor>(`/api/v1/admin/doctors/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(input),
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Own account
 // ---------------------------------------------------------------------------
