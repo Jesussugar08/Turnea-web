@@ -10,6 +10,7 @@ import type { Session } from '../../lib/types';
 import { changePasswordSchema } from '../../shared/schemas';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
+import { PasswordInput } from '../../components/PasswordInput';
 import { PageHeader } from '../admin/ui';
 import { SESSION_KEY, useSession } from './useSession';
 
@@ -56,9 +57,8 @@ export function ChangePasswordPage() {
 
   const field = (name: keyof FormValues, autoComplete: string) => ({
     id: `account-${name}`,
-    type: 'password',
     autoComplete,
-    className: 'input mt-1.5',
+    wrapperClassName: 'mt-1.5',
     'aria-invalid': errors[name] ? true : undefined,
     'aria-describedby': errors[name] ? `account-${name}-error` : undefined,
     ...register(name, { onChange: () => setSaved(false) }),
@@ -88,14 +88,14 @@ export function ChangePasswordPage() {
           <label htmlFor="account-currentPassword" className="block font-semibold">
             {mustChange ? es.account.currentTemporary : es.account.current}
           </label>
-          <input {...field('currentPassword', 'current-password')} />
+          <PasswordInput {...field('currentPassword', 'current-password')} />
           {errorOf('currentPassword')}
         </div>
         <div>
           <label htmlFor="account-newPassword" className="block font-semibold">
             {es.account.next}
           </label>
-          <input {...field('newPassword', 'new-password')} />
+          <PasswordInput {...field('newPassword', 'new-password')} />
           {errorOf('newPassword')}
           {mustChange && !errors.newPassword && (
             <p className="mt-1.5 text-sm text-muted-foreground">{es.account.hint}</p>
@@ -105,7 +105,7 @@ export function ChangePasswordPage() {
           <label htmlFor="account-repeat" className="block font-semibold">
             {es.account.repeat}
           </label>
-          <input {...field('repeat', 'new-password')} />
+          <PasswordInput {...field('repeat', 'new-password')} />
           {errorOf('repeat')}
         </div>
 

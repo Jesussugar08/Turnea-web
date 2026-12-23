@@ -6,6 +6,7 @@ import type { PlatformLoginInput } from '../../shared/schemas';
 import { ApiError } from '../../lib/apiClient';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
+import { PasswordInput } from '../../components/PasswordInput';
 import { Wordmark } from '../../components/Wordmark';
 import { usePlatformLogin, usePlatformSession } from './usePlatformSession';
 
@@ -87,7 +88,7 @@ export function PlatformLoginPage() {
               <label htmlFor="platform-password" className="mb-1.5 block font-semibold">
                 {es.auth.password}
               </label>
-              <input type="password" autoComplete="current-password" {...field('password')} />
+              <PasswordInput autoComplete="current-password" {...field('password')} />
               {errorOf('password')}
             </div>
             <div>

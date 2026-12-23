@@ -74,6 +74,11 @@
     @apply border-2 border-destructive;
   }
 
+  /* Edge's own eye button would sit next to ours. */
+  .input::-ms-reveal {
+    display: none;
+  }
+
   /* The two halves of the turno, with punched notches where they meet. */
   .ticket-top,
   .ticket-bottom {

@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/features/auth/LoginPage.tsx": {
-    "mtime": 1797905193.138156,
-    "seen": 1797905545.925299,
-    "ast_hash": "f1040af3012f666e5e0e18b8e90f87a3",
+    "mtime": 1798047799.9544396,
+    "seen": 1798047865.3335707,
+    "ast_hash": "860a354a369d0954b6cc60830dc633ea",
     "semantic_hash": ""
   },
   "src/features/auth/ProtectedRoute.tsx": {
@@ -102,8 +102,8 @@
     "semantic_hash": ""
   },
   "src/features/booking/BookingPage.tsx": {
-    "mtime": 1798046914.3141854,
-    "seen": 1798046981.2373037,
+    "mtime": 1798047063.8528552,
+    "seen": 1798047065.191507,
     "ast_hash": "4c4e418a413f6fb7b0ae7f5fc440f446",
     "semantic_hash": ""
   },
@@ -132,8 +132,8 @@
     "semantic_hash": ""
   },
   "src/features/booking/steps/ServiceStep.tsx": {
-    "mtime": 1798046914.109605,
-    "seen": 1798046981.2373037,
+    "mtime": 1798047063.8548548,
+    "seen": 1798047065.191507,
     "ast_hash": "4b1fc77aa25b4856836fbedb70907451",
     "semantic_hash": ""
   },
@@ -144,15 +144,15 @@
     "semantic_hash": ""
   },
   "src/i18n/es.ts": {
-    "mtime": 1798046941.3224907,
-    "seen": 1798046981.2373037,
-    "ast_hash": "a3628c93031b1c32a90592d3e16bd6d1",
+    "mtime": 1798047788.5728085,
+    "seen": 1798047865.3335707,
+    "ast_hash": "e66de2e06a428f3895ba0978da95dc37",
     "semantic_hash": ""
   },
   "src/index.css": {
-    "mtime": 1797888263.8831027,
-    "seen": 1797888265.178381,
-    "ast_hash": "e26976c55b745ab3fc5bf81efebd8051",
+    "mtime": 1798047788.7389028,
+    "seen": 1798047865.3335707,
+    "ast_hash": "84a95e36aefd1ba216a95a9d3faef1f9",
     "semantic_hash": ""
   },
   "src/lib/api.ts": {
@@ -300,8 +300,8 @@
     "semantic_hash": ""
   },
   "src/features/booking/StepLayout.tsx": {
-    "mtime": 1798046914.061978,
-    "seen": 1798046981.2373037,
+    "mtime": 1798047063.8538544,
+    "seen": 1798047065.191507,
     "ast_hash": "e576cfebcab07d45130264c5bdfbfb10",
     "semantic_hash": ""
   },
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "src/features/auth/ChangePasswordPage.tsx": {
-    "mtime": 1798035248.543714,
-    "seen": 1798035250.1582758,
-    "ast_hash": "2ad4da23fb06012f659942df0e8fa0a6",
+    "mtime": 1798047793.5917745,
+    "seen": 1798047865.3335707,
+    "ast_hash": "f6cf87bac86a08389368fd20ed3e9ffd",
     "semantic_hash": ""
   },
   "src/features/platform/ClinicsPage.tsx": {
@@ -348,15 +348,21 @@
     "semantic_hash": ""
   },
   "src/features/platform/PlatformLoginPage.tsx": {
-    "mtime": 1798035248.5507145,
-    "seen": 1798035250.1582758,
-    "ast_hash": "f0ea9c5da6a36b26310997e883c5d55d",
+    "mtime": 1798047800.0180044,
+    "seen": 1798047865.3335707,
+    "ast_hash": "47a1958df35a3a26bba5042343c9a2d5",
     "semantic_hash": ""
   },
   "src/features/platform/usePlatformSession.ts": {
     "mtime": 1798035248.551716,
     "seen": 1798035250.1582758,
     "ast_hash": "8ea1e658dcf790a80a949902c03e2c55",
+    "semantic_hash": ""
+  },
+  "src/components/PasswordInput.tsx": {
+    "mtime": 1798047788.5078073,
+    "seen": 1798047865.3335707,
+    "ast_hash": "b5dfe1c631847150749a37835bfda5b8",
     "semantic_hash": ""
   },
   "package-lock.json": {

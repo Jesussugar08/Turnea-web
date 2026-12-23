@@ -27,6 +27,9 @@ export const es = {
     free: 'Gratis',
     minutes: 'min',
     logout: 'Cerrar sesión',
+    show: 'Mostrar',
+    hide: 'Ocultar',
+    passwordWord: 'contraseña',
   },
   booking: {
     stepService: 'Servicio',

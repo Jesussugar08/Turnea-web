@@ -6,6 +6,7 @@ import type { LoginInput } from '../../shared/schemas';
 import { ApiError } from '../../lib/apiClient';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
+import { PasswordInput } from '../../components/PasswordInput';
 import { Wordmark } from '../../components/Wordmark';
 import { useLogin, useSession } from './useSession';
 
@@ -90,9 +91,8 @@ export function LoginPage() {
               >
                 {es.auth.password}
               </label>
-              <input
+              <PasswordInput
                 id="password"
-                type="password"
                 autoComplete="current-password"
                 placeholder={es.auth.passwordPlaceholder}
                 className={inputClass}
