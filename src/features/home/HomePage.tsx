@@ -6,7 +6,7 @@ import { CheckIcon, ClockIcon } from '../admin/icons';
 import { es } from '../../i18n/es';
 
 /** Turnea's WhatsApp number in international format, digits only (e.g. 5076XXXXXXX). */
-const WHATSAPP_NUMBER = '';
+const WHATSAPP_NUMBER = '50763259635';
 
 const t = es.landing;
 
