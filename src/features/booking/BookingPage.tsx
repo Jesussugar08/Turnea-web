@@ -19,6 +19,7 @@ import { publicBookingSchema } from '../../shared/schemas';
 import type { PublicBookingInput } from '../../shared/schemas';
 import { es } from '../../i18n/es';
 import { Wordmark } from '../../components/Wordmark';
+import { brandStyle } from '../../lib/brand';
 import { Button } from '../../components/Button';
 import { Spinner } from '../../components/Spinner';
 import { StepIndicator } from './StepIndicator';
@@ -128,7 +129,11 @@ export function BookingPage() {
   if (!clinic.bookingEnabled) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-        <Wordmark />
+        {clinic.logo ? (
+          <img src={clinic.logo} alt={clinic.name} className="h-16 w-auto max-w-[80%] object-contain" />
+        ) : (
+          <Wordmark />
+        )}
         <p className="font-semibold">{es.booking.bookingDisabled}</p>
       </main>
     );
@@ -257,14 +262,29 @@ export function BookingPage() {
   );
 
   return (
-    <div className="min-h-screen">
-      <header className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          {/* Not a link: patients of a clinic should not land on Turnea's own site. */}
-          <Wordmark className="shrink-0 text-2xl" />
-          <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
-        </div>
-      </header>
+    // The clinic's colour repaints everything drawn in the primary colour.
+    <div className="min-h-screen" style={brandStyle(clinic.brandColor)}>
+      {/* Nothing up here is a link: patients of a clinic stay on its page. */}
+      {clinic.logo ? (
+        // White, so logos made for a white background read as intended.
+        <header className="border-b-4 border-primary bg-card">
+          <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
+            <img
+              src={clinic.logo}
+              alt=""
+              className="h-10 w-auto max-w-[50%] shrink-0 object-contain sm:h-12"
+            />
+            <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
+          </div>
+        </header>
+      ) : (
+        <header className="bg-primary text-primary-foreground">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+            <Wordmark className="shrink-0 text-2xl" />
+            <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
+          </div>
+        </header>
+      )}
 
       <main className="mx-auto max-w-5xl px-4 pt-6 sm:pb-12 sm:pt-8">
         <div
@@ -369,6 +389,13 @@ export function BookingPage() {
           )}
         </div>
       </main>
+
+      {clinic.logo && (
+        <footer className="flex items-center justify-center gap-1.5 px-4 pb-8 pt-6 text-sm text-muted-foreground">
+          {es.booking.poweredBy}
+          <Wordmark className="text-sm text-foreground" />
+        </footer>
+      )}
     </div>
   );
 }

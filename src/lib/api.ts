@@ -13,6 +13,7 @@ import type {
   AdminWorkingHours,
   AppointmentStatus,
   BookingConfirmation,
+  ClinicBranding,
   NewClinicInput,
   NewClinicResult,
   OwnerPasswordReset,
@@ -296,6 +297,23 @@ export function setClinicBooking(clinicId: string, bookingEnabled: boolean): Pro
 export function suspendClinic(clinicId: string): Promise<void> {
   return apiFetch<void>(`/api/v1/platform/clinics/${encodeURIComponent(clinicId)}/suspend`, {
     method: 'POST',
+  });
+}
+
+export function fetchClinicBranding(clinicId: string): Promise<ClinicBranding> {
+  return apiFetch<ClinicBranding>(
+    `/api/v1/platform/clinics/${encodeURIComponent(clinicId)}/branding`,
+  );
+}
+
+/** `logo` undefined keeps the current one; null removes it. */
+export function saveClinicBranding(
+  clinicId: string,
+  branding: { brandColor: string | null; logo?: string | null },
+): Promise<void> {
+  return apiFetch<void>(`/api/v1/platform/clinics/${encodeURIComponent(clinicId)}/branding`, {
+    method: 'PUT',
+    body: JSON.stringify(branding),
   });
 }
 

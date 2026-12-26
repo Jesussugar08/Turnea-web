@@ -15,6 +15,7 @@ import { Button } from '../../components/Button';
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from '../admin/ui';
 import { PlusIcon } from '../admin/icons';
 import { OneTimeCredentials } from './OneTimeCredentials';
+import { BrandingEditor } from './BrandingEditor';
 
 const CLINICS_KEY = ['platform', 'clinics'] as const;
 
@@ -40,6 +41,7 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
   const queryClient = useQueryClient();
   const [confirming, setConfirming] = useState<Action | null>(null);
   const [credentials, setCredentials] = useState<OwnerPasswordReset | null>(null);
+  const [editingBrand, setEditingBrand] = useState(false);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: CLINICS_KEY });
   const reset = useMutation({
@@ -194,7 +196,23 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
               {es.platform.suspend}
             </Button>
           )}
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-expanded={editingBrand}
+            onClick={() => setEditingBrand((open) => !open)}
+          >
+            {es.platform.branding}
+          </Button>
         </div>
+      )}
+
+      {editingBrand && (
+        <BrandingEditor
+          clinic={clinic}
+          onClose={() => setEditingBrand(false)}
+          onSaved={() => void refresh()}
+        />
       )}
 
       {failed && (

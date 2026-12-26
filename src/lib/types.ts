@@ -11,6 +11,10 @@ export interface PublicClinic {
   timezone: string;
   bookingEnabled: boolean;
   bookingHorizonDays: number;
+  /** The clinic's main colour (#rrggbb), or null for Turnea's green. */
+  brandColor: string | null;
+  /** The clinic's logo as a data URL, or null. */
+  logo: string | null;
 }
 
 export interface PublicService {
@@ -170,11 +174,18 @@ export interface PlatformClinic {
   bookingEnabled: boolean;
   /** When Turnea suspended the account (unpaid or cancelled); null while active. */
   suspendedAt: string | null;
+  brandColor: string | null;
+  hasLogo: boolean;
   createdAt: string;
   owner: { name: string; email: string; mustChangePassword: boolean } | null;
   doctors: number;
   services: number;
   appointments: number;
+}
+
+export interface ClinicBranding {
+  brandColor: string | null;
+  logo: string | null;
 }
 
 export interface NewClinicInput {
