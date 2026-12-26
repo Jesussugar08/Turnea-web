@@ -6,6 +6,7 @@ import type { LoginInput } from '../../shared/schemas';
 import { ApiError, CLINIC_SUSPENDED } from '../../lib/apiClient';
 import { whatsappLink } from '../../lib/contact';
 import { es } from '../../i18n/es';
+import { safeReturnPath } from '../../lib/safePath';
 import { Button } from '../../components/Button';
 import { PasswordInput } from '../../components/PasswordInput';
 import { Wordmark } from '../../components/Wordmark';
@@ -19,7 +20,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
-  const from = (location.state as { from?: string } | null)?.from ?? '/panel';
+  const from = safeReturnPath((location.state as { from?: unknown } | null)?.from, '/panel');
 
   const {
     register,
@@ -43,7 +44,10 @@ export function LoginPage() {
     ? null
     : login.error instanceof ApiError && login.error.code === 'INVALID_CREDENTIALS'
       ? es.auth.invalid
-      : login.error
+      : // Too many tries from here, or this account locked for a while: the API says how long.
+        login.error instanceof ApiError && login.error.status === 429
+        ? login.error.message
+        : login.error
         ? es.auth.genericError
         : null;
 

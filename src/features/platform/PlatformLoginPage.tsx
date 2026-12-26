@@ -5,6 +5,7 @@ import { platformLoginSchema } from '../../shared/schemas';
 import type { PlatformLoginInput } from '../../shared/schemas';
 import { ApiError } from '../../lib/apiClient';
 import { es } from '../../i18n/es';
+import { safeReturnPath } from '../../lib/safePath';
 import { Button } from '../../components/Button';
 import { PasswordInput } from '../../components/PasswordInput';
 import { Wordmark } from '../../components/Wordmark';
@@ -15,7 +16,7 @@ export function PlatformLoginPage() {
   const login = usePlatformLogin();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from ?? '/plataforma';
+  const from = safeReturnPath((location.state as { from?: unknown } | null)?.from, '/plataforma');
 
   const {
     register,
@@ -34,6 +35,8 @@ export function PlatformLoginPage() {
       ? es.platform.invalid
       : login.error instanceof ApiError && login.error.code === 'TOO_MANY_REQUESTS'
         ? es.platform.tooMany
+        : login.error instanceof ApiError && login.error.code === 'ACCOUNT_LOCKED'
+          ? login.error.message
         : login.error
           ? es.auth.genericError
           : null;

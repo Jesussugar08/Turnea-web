@@ -95,6 +95,11 @@ export async function apiFetch<T>(
       leaveSuspendedPanel();
       throw new ApiError(403, CLINIC_SUSPENDED, 'La cuenta de esta clínica está suspendida.');
     }
+    // The session ended (password changed elsewhere, user deactivated, expired):
+    // a panel page cannot work without one, so go and sign in again.
+    if (path.startsWith('/api/v1/admin/') && window.location.pathname !== '/login') {
+      window.location.replace('/login');
+    }
   }
 
   if (response.status === 204) {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isCommonPassword } from './commonPasswords.js';
 import {
   appointmentSourceSchema,
   appointmentStatusSchema,
@@ -37,6 +38,10 @@ export const changePasswordSchema = z
   .refine((v) => v.newPassword !== v.currentPassword, {
     path: ['newPassword'],
     message: 'La nueva contraseña debe ser distinta de la actual',
+  })
+  .refine((v) => !isCommonPassword(v.newPassword), {
+    path: ['newPassword'],
+    message: 'Esa contraseña es muy común. Elige una más difícil de adivinar.',
   });
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 

@@ -186,6 +186,9 @@ export function BookingPage() {
         setSlot(null);
         setSubmitError(es.booking.errors.slotUnavailable);
         setStep(2);
+      } else if (error instanceof ApiError && error.status === 429) {
+        // A booking limit (too many upcoming, a busy clinic): the API explains it.
+        setSubmitError(error.message);
       } else {
         setSubmitError(es.booking.errors.submit);
       }
