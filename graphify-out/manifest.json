@@ -102,8 +102,8 @@
     "semantic_hash": ""
   },
   "src/features/booking/BookingPage.tsx": {
-    "mtime": 1798257327.6046593,
-    "seen": 1798257422.8043368,
+    "mtime": 1798257492.438437,
+    "seen": 1798257493.9940627,
     "ast_hash": "bb7757c8bc80a56b8708cc3530eed6a2",
     "semantic_hash": ""
   },
@@ -144,8 +144,8 @@
     "semantic_hash": ""
   },
   "src/i18n/es.ts": {
-    "mtime": 1798257327.6036587,
-    "seen": 1798257422.8043368,
+    "mtime": 1798257492.4414437,
+    "seen": 1798257493.9940627,
     "ast_hash": "e4c5a48daa15683cbf47255859ea3919",
     "semantic_hash": ""
   },
@@ -156,8 +156,8 @@
     "semantic_hash": ""
   },
   "src/lib/api.ts": {
-    "mtime": 1798257260.9923427,
-    "seen": 1798257422.8043368,
+    "mtime": 1798257492.4424427,
+    "seen": 1798257493.9940627,
     "ast_hash": "e46e4c1bf1d592fc19b2c8489bc9b35b",
     "semantic_hash": ""
   },
@@ -174,8 +174,8 @@
     "semantic_hash": ""
   },
   "src/lib/types.ts": {
-    "mtime": 1798257255.9383287,
-    "seen": 1798257422.8043368,
+    "mtime": 1798257492.4444442,
+    "seen": 1798257493.9940627,
     "ast_hash": "d8a65055272f88561a6e45b9bdc6a6c2",
     "semantic_hash": ""
   },
@@ -324,8 +324,8 @@
     "semantic_hash": ""
   },
   "src/features/platform/ClinicsPage.tsx": {
-    "mtime": 1798257327.6046593,
-    "seen": 1798257422.8043368,
+    "mtime": 1798257492.4404373,
+    "seen": 1798257493.9940627,
     "ast_hash": "9681d710492e9aa27081950b9b8d0354",
     "semantic_hash": ""
   },
@@ -390,21 +390,21 @@
     "semantic_hash": ""
   },
   "src/features/platform/BrandingEditor.tsx": {
-    "mtime": 1798257328.6139226,
-    "seen": 1798257422.8043368,
-    "ast_hash": "c713836e70666b456de0eda8542cc340",
+    "mtime": 1798257492.439437,
+    "seen": 1798257493.9940627,
+    "ast_hash": "22d645176830097b351b05bc0adf368d",
     "semantic_hash": ""
   },
   "src/lib/brand.ts": {
-    "mtime": 1798257336.326121,
-    "seen": 1798257422.8043368,
-    "ast_hash": "f01da0716a81168c528e7ed1c933a126",
+    "mtime": 1798257492.4434443,
+    "seen": 1798257493.9940627,
+    "ast_hash": "cb6e8b10b54fb1710ed14780c2df63e9",
     "semantic_hash": ""
   },
   "src/lib/logoImage.ts": {
-    "mtime": 1798257231.9605727,
-    "seen": 1798257422.8043368,
-    "ast_hash": "a4c187f97a9e79bec532ffffe0fd931e",
+    "mtime": 1798257492.4434443,
+    "seen": 1798257493.9940627,
+    "ast_hash": "8fdc86a178309eaf97bf86a4bfac2dda",
     "semantic_hash": ""
   },
   "package-lock.json": {
