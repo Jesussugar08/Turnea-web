@@ -1,9 +1,10 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { loginSchema } from '../../shared/schemas';
 import type { LoginInput } from '../../shared/schemas';
-import { ApiError } from '../../lib/apiClient';
+import { ApiError, CLINIC_SUSPENDED } from '../../lib/apiClient';
+import { whatsappLink } from '../../lib/contact';
 import { es } from '../../i18n/es';
 import { Button } from '../../components/Button';
 import { PasswordInput } from '../../components/PasswordInput';
@@ -17,6 +18,7 @@ export function LoginPage() {
   const login = useLogin();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const from = (location.state as { from?: string } | null)?.from ?? '/panel';
 
   const {
@@ -32,8 +34,14 @@ export function LoginPage() {
     return <Navigate to={from} replace />;
   }
 
-  const errorMessage =
-    login.error instanceof ApiError && login.error.code === 'INVALID_CREDENTIALS'
+  const loginSuspended = login.error instanceof ApiError && login.error.code === CLINIC_SUSPENDED;
+  // Sent here by the panel when the clinic was suspended mid-session.
+  const suspended =
+    loginSuspended || (!login.isPending && !login.error && searchParams.get('motivo') === 'suspendida');
+
+  const errorMessage = loginSuspended
+    ? null
+    : login.error instanceof ApiError && login.error.code === 'INVALID_CREDENTIALS'
       ? es.auth.invalid
       : login.error
         ? es.auth.genericError
@@ -62,6 +70,21 @@ export function LoginPage() {
             {es.auth.title}
           </h1>
           <p className="mt-3 text-muted-foreground">{es.auth.subtitle}</p>
+
+          {suspended && (
+            <div role="alert" className="mt-6 border-l-4 border-destructive py-1 pl-3">
+              <p className="font-semibold">{es.auth.suspendedTitle}</p>
+              <p className="mt-1">{es.auth.suspendedBody}</p>
+              <a
+                href={whatsappLink(es.auth.suspendedWhatsapp)}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-block py-1 font-semibold text-primary underline underline-offset-4"
+              >
+                {es.auth.suspendedContact}
+              </a>
+            </div>
+          )}
 
           <form className="mt-8 flex flex-col gap-5" onSubmit={onSubmit} noValidate>
             <div>

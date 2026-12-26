@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/features/auth/LoginPage.tsx": {
-    "mtime": 1798048183.8703175,
-    "seen": 1798048186.208698,
-    "ast_hash": "373812326b7f83df30130a4d29a8432d",
+    "mtime": 1798254809.356726,
+    "seen": 1798255070.040957,
+    "ast_hash": "1b5c6b34ca0c5fcd1b26de3a1acc7860",
     "semantic_hash": ""
   },
   "src/features/auth/ProtectedRoute.tsx": {
-    "mtime": 1798035248.544717,
-    "seen": 1798035250.1582758,
-    "ast_hash": "9edf590faa460dbea07eed9c36667129",
+    "mtime": 1798254785.8739703,
+    "seen": 1798255070.040957,
+    "ast_hash": "98fdfc05fc2112e01824768ce7a8db86",
     "semantic_hash": ""
   },
   "src/features/auth/useSession.ts": {
@@ -144,27 +144,27 @@
     "semantic_hash": ""
   },
   "src/i18n/es.ts": {
-    "mtime": 1798253626.3300107,
-    "seen": 1798253693.7534068,
-    "ast_hash": "7e4d93300d901b3cbc77853c6808af8d",
+    "mtime": 1798254785.874971,
+    "seen": 1798255070.040957,
+    "ast_hash": "2066623913de27e3caaa8cf51a3261b6",
     "semantic_hash": ""
   },
   "src/index.css": {
-    "mtime": 1798253620.917124,
-    "seen": 1798253693.7534068,
+    "mtime": 1798253907.274008,
+    "seen": 1798253909.1053565,
     "ast_hash": "14b858465c52e6c46990bf2b90acf456",
     "semantic_hash": ""
   },
   "src/lib/api.ts": {
-    "mtime": 1798053923.1441822,
-    "seen": 1798053925.5802703,
-    "ast_hash": "28f58bcd44b42736537b6fcb2a30e239",
+    "mtime": 1798254780.3475122,
+    "seen": 1798255070.040957,
+    "ast_hash": "16599e5b0e6b009b67bfcffd8dfa7f5c",
     "semantic_hash": ""
   },
   "src/lib/apiClient.ts": {
-    "mtime": 1798035248.5557227,
-    "seen": 1798035250.1582758,
-    "ast_hash": "cbb6cbe493867df31cd8d5d4b13a40c4",
+    "mtime": 1798254785.872969,
+    "seen": 1798255070.040957,
+    "ast_hash": "6edf9e408e5fe44bded5b677e6cbb8d3",
     "semantic_hash": ""
   },
   "src/lib/format.ts": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "src/lib/types.ts": {
-    "mtime": 1798053923.1451826,
-    "seen": 1798053925.5802703,
-    "ast_hash": "6a6906904bb1b2c604167ec326990a00",
+    "mtime": 1798254780.3475122,
+    "seen": 1798255070.040957,
+    "ast_hash": "f2394a570500e1eff6e0beb0050760bb",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -234,8 +234,8 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798253620.916124,
-    "seen": 1798253693.7534068,
+    "mtime": 1798253907.2710097,
+    "seen": 1798253909.1053565,
     "ast_hash": "9b0009ed4e823097774634dd9a53370a",
     "semantic_hash": ""
   },
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "src/features/home/HomePage.tsx": {
-    "mtime": 1798253898.2830455,
-    "seen": 1798253905.8159626,
-    "ast_hash": "97a2cfd50b3e47017ba4fb7207d473e3",
+    "mtime": 1798254780.3465126,
+    "seen": 1798255070.040957,
+    "ast_hash": "127532e51c2507d98e780ba104cb0c5f",
     "semantic_hash": ""
   },
   "src/features/admin/appointmentFilters.ts": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "src/features/platform/ClinicsPage.tsx": {
-    "mtime": 1798035248.5457156,
-    "seen": 1798035250.1582758,
-    "ast_hash": "c31938e63773381f1529c20b165dc3f1",
+    "mtime": 1798254915.4104843,
+    "seen": 1798255070.040957,
+    "ast_hash": "c5810d2dacd717553589dffa255e8ead",
     "semantic_hash": ""
   },
   "src/features/platform/NewClinicPage.tsx": {
@@ -381,6 +381,12 @@
     "mtime": 1798053923.1421852,
     "seen": 1798053925.5802703,
     "ast_hash": "bd6c386822c1170c5841bcae5aed3273",
+    "semantic_hash": ""
+  },
+  "src/lib/contact.ts": {
+    "mtime": 1798254810.3454335,
+    "seen": 1798255070.040957,
+    "ast_hash": "ec847d79bed431a41ebea60c357f904a",
     "semantic_hash": ""
   },
   "package-lock.json": {

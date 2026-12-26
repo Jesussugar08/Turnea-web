@@ -168,6 +168,8 @@ export interface PlatformClinic {
   slug: string;
   phone: string;
   bookingEnabled: boolean;
+  /** When Turnea suspended the account (unpaid or cancelled); null while active. */
+  suspendedAt: string | null;
   createdAt: string;
   owner: { name: string; email: string; mustChangePassword: boolean } | null;
   doctors: number;

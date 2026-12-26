@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { fetchPlatformClinics, resetOwnerPassword, setClinicBooking } from '../../lib/api';
+import {
+  fetchPlatformClinics,
+  reactivateClinic,
+  resetOwnerPassword,
+  setClinicBooking,
+  suspendClinic,
+} from '../../lib/api';
 import type { OwnerPasswordReset, PlatformClinic } from '../../lib/types';
 import { formatDateLong } from '../../lib/format';
 import { es } from '../../i18n/es';
@@ -12,9 +18,23 @@ import { OneTimeCredentials } from './OneTimeCredentials';
 
 const CLINICS_KEY = ['platform', 'clinics'] as const;
 
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-type Action = 'reset' | 'pause';
+type Action = 'reset' | 'pause' | 'suspend';
+
+const confirmText: Record<Action, string> = {
+  reset: es.platform.resetConfirm,
+  pause: es.platform.pauseConfirm,
+  suspend: es.platform.suspendConfirm,
+};
+
+const confirmButton: Record<Action, string> = {
+  reset: es.platform.resetPassword,
+  pause: es.platform.pause,
+  suspend: es.platform.suspend,
+};
 
 function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
   const queryClient = useQueryClient();
@@ -38,23 +58,49 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
     },
   });
 
-  const pending = reset.isPending || booking.isPending;
-  const failed = reset.isError || booking.isError;
+  const account = useMutation({
+    mutationFn: (suspend: boolean) =>
+      suspend ? suspendClinic(clinic.id) : reactivateClinic(clinic.id),
+    onSuccess: () => {
+      setConfirming(null);
+      void refresh();
+    },
+  });
+
+  const pending = reset.isPending || booking.isPending || account.isPending;
+  const failed = reset.isError || booking.isError || account.isError;
   const since = formatDateLong(clinic.createdAt, 'America/Panama');
+  const suspended = clinic.suspendedAt !== null;
+
+  const confirm = () => {
+    if (confirming === 'reset') reset.mutate();
+    else if (confirming === 'pause') booking.mutate(false);
+    else account.mutate(true);
+  };
 
   return (
     <li className="px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-xl font-semibold">{clinic.name}</h2>
-        <p
-          className={`inline-flex items-center gap-1.5 text-sm font-semibold ${clinic.bookingEnabled ? 'text-primary' : 'text-warning'}`}
-        >
-          <span
-            aria-hidden="true"
-            className={`h-2.5 w-2.5 rounded-full border-2 ${clinic.bookingEnabled ? 'border-primary bg-primary' : 'border-warning'}`}
-          />
-          {clinic.bookingEnabled ? es.platform.active : es.platform.paused}
-        </p>
+        {suspended ? (
+          <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-destructive">
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 rounded-full border-2 border-destructive bg-destructive"
+            />
+            {es.platform.suspended} {lowerFirst(formatDateLong(clinic.suspendedAt!, 'America/Panama'))}
+          </p>
+        ) : (
+          <p
+            className={`inline-flex items-center gap-1.5 text-sm font-semibold ${clinic.bookingEnabled ? 'text-primary' : 'text-warning'}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2.5 w-2.5 rounded-full border-2 ${clinic.bookingEnabled ? 'border-primary bg-primary' : 'border-warning'}`}
+            />
+            {clinic.bookingEnabled ? es.platform.active : es.platform.paused}
+          </p>
+        )}
       </div>
       <a
         href={`/reservar/${clinic.slug}`}
@@ -80,14 +126,10 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
 
       {confirming ? (
         <div className="mt-3 border-l-4 border-border py-1 pl-3">
-          <p>{confirming === 'reset' ? es.platform.resetConfirm : es.platform.pauseConfirm}</p>
+          <p>{confirmText[confirming]}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              disabled={pending}
-              onClick={() => (confirming === 'reset' ? reset.mutate() : booking.mutate(false))}
-            >
-              {confirming === 'reset' ? es.platform.resetPassword : es.platform.pause}
+            <Button size="sm" disabled={pending} onClick={confirm}>
+              {confirmButton[confirming]}
             </Button>
             <Button
               size="sm"
@@ -114,7 +156,16 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
               {es.platform.resetPassword}
             </Button>
           )}
-          {clinic.bookingEnabled ? (
+          {suspended ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={pending}
+              onClick={() => account.mutate(false)}
+            >
+              {es.platform.reactivate}
+            </Button>
+          ) : clinic.bookingEnabled ? (
             <Button
               size="sm"
               variant="ghost"
@@ -131,6 +182,16 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
               onClick={() => booking.mutate(true)}
             >
               {es.platform.resume}
+            </Button>
+          )}
+          {!suspended && (
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={pending}
+              onClick={() => setConfirming('suspend')}
+            >
+              {es.platform.suspend}
             </Button>
           )}
         </div>

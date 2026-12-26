@@ -184,6 +184,11 @@ export const es = {
     submitting: 'Entrando…',
     invalid: 'Correo o contraseña incorrectos.',
     genericError: 'No se pudo iniciar sesión. Intenta de nuevo.',
+    suspendedTitle: 'La cuenta de tu clínica está suspendida',
+    suspendedBody:
+      'Por ahora no se puede entrar al panel y la página de reservas está cerrada. Tus datos siguen guardados. Escríbenos para reactivarla.',
+    suspendedContact: 'Escribir a Turnea por WhatsApp',
+    suspendedWhatsapp: 'Hola, quiero reactivar la cuenta de mi clínica en Turnea.',
     backToPublic: 'Volver al sitio público',
     staffLink: 'Acceso del personal',
   },
@@ -380,6 +385,11 @@ export const es = {
     resume: 'Reanudar reservas',
     pauseConfirm:
       'Sus pacientes no podrán reservar en línea hasta que la reanudes. El panel de la clínica sigue funcionando.',
+    suspended: 'Suspendida desde el',
+    suspend: 'Suspender cuenta',
+    suspendConfirm:
+      'Nadie de la clínica podrá entrar al panel y su página de reservas se cierra. No se borra nada: al reactivarla vuelve como estaba.',
+    reactivate: 'Reactivar cuenta',
     resetPassword: 'Nueva contraseña al dueño',
     resetConfirm: 'La contraseña actual del dueño dejará de servir.',
     resetDone: 'Contraseña nueva para',

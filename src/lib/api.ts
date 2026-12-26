@@ -291,3 +291,16 @@ export function setClinicBooking(clinicId: string, bookingEnabled: boolean): Pro
     body: JSON.stringify({ bookingEnabled }),
   });
 }
+
+/** Signs the clinic's staff out and closes its booking page. Nothing is deleted. */
+export function suspendClinic(clinicId: string): Promise<void> {
+  return apiFetch<void>(`/api/v1/platform/clinics/${encodeURIComponent(clinicId)}/suspend`, {
+    method: 'POST',
+  });
+}
+
+export function reactivateClinic(clinicId: string): Promise<void> {
+  return apiFetch<void>(`/api/v1/platform/clinics/${encodeURIComponent(clinicId)}/reactivate`, {
+    method: 'POST',
+  });
+}

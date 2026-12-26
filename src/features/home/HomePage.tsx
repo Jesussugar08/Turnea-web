@@ -4,13 +4,11 @@ import { Ticket } from '../../components/Ticket';
 import { Wordmark } from '../../components/Wordmark';
 import { CheckIcon, ClockIcon } from '../admin/icons';
 import { es } from '../../i18n/es';
-
-/** Turnea's WhatsApp number in international format, digits only (e.g. 5076XXXXXXX). */
-const WHATSAPP_NUMBER = '50763259635';
+import { whatsappLink } from '../../lib/contact';
 
 const t = es.landing;
 
-const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.whatsappMessage)}`;
+const whatsappUrl = whatsappLink(t.whatsappMessage);
 
 const primaryButton =
   'inline-flex min-h-12 items-center justify-center rounded-btn bg-primary px-6 text-lg font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary-hover';

@@ -8,6 +8,10 @@
  * Sessions live in httpOnly cookies, so every call sends credentials. When an
  * access token expires (401), the wrapper tries one silent refresh and repeats
  * the request.
+ *
+ * When Turnea has suspended the clinic, the API answers CLINIC_SUSPENDED and
+ * has already ended the session. Panel pages then go to the login page, which
+ * explains why.
  */
 
 const API_BASE = (
@@ -29,15 +33,31 @@ interface ErrorBody {
   error?: { code?: string; message?: string };
 }
 
-async function tryRefresh(): Promise<boolean> {
+export const CLINIC_SUSPENDED = 'CLINIC_SUSPENDED';
+
+/** Where staff of a suspended clinic land; the login page reads `motivo`. */
+export const SUSPENDED_LOGIN_PATH = '/login?motivo=suspendida';
+
+/** Leaves the panel for good: a full load also drops every cached answer. */
+function leaveSuspendedPanel(): void {
+  if (window.location.pathname !== '/login') {
+    window.location.replace(SUSPENDED_LOGIN_PATH);
+  }
+}
+
+type RefreshResult = 'ok' | 'failed' | 'suspended';
+
+async function tryRefresh(): Promise<RefreshResult> {
   try {
     const response = await fetch(`${API_BASE}/api/v1/auth/refresh`, {
       method: 'POST',
       credentials: 'include',
     });
-    return response.ok;
+    if (response.ok) return 'ok';
+    const body = (await response.json().catch(() => null)) as ErrorBody | null;
+    return body?.error?.code === CLINIC_SUSPENDED ? 'suspended' : 'failed';
   } catch {
-    return false;
+    return 'failed';
   }
 }
 
@@ -67,8 +87,13 @@ export async function apiFetch<T>(
     // Admin sessions have no refresh: they simply end.
     !path.startsWith('/api/v1/platform/')
   ) {
-    if (await tryRefresh()) {
+    const refreshed = await tryRefresh();
+    if (refreshed === 'ok') {
       return apiFetch<T>(path, init, false);
+    }
+    if (refreshed === 'suspended') {
+      leaveSuspendedPanel();
+      throw new ApiError(403, CLINIC_SUSPENDED, 'La cuenta de esta clínica está suspendida.');
     }
   }
 
@@ -80,6 +105,11 @@ export async function apiFetch<T>(
 
   if (!response.ok) {
     const errorBody = (body ?? {}) as ErrorBody;
+    // The login form shows this itself; session checks (/auth/me) are sent on
+    // by ProtectedRoute. Every other panel call leaves the panel here.
+    if (errorBody.error?.code === CLINIC_SUSPENDED && !path.startsWith('/api/v1/auth/')) {
+      leaveSuspendedPanel();
+    }
     throw new ApiError(
       response.status,
       errorBody.error?.code ?? 'UNKNOWN_ERROR',
