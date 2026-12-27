@@ -1,7 +1,7 @@
-# Graph Report - Turnea_web  (2026-12-25)
+# Graph Report - Turnea_web  (2026-12-26)
 
 ## Corpus Check
-- 70 files · ~25,146 words
+- 70 files · ~25,207 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fab6a7d0`
+- Built from commit: `b82789b8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -56,10 +56,10 @@
   README.md → src/lib/apiClient.ts
 - `handleContactSubmit()` --calls--> `createPublicBooking()`  [EXTRACTED]
   src/features/booking/BookingPage.tsx → src/lib/api.ts
+- `ClinicsPage()` --indirect_call--> `fetchPlatformClinics()`  [INFERRED]
+  src/features/platform/ClinicsPage.tsx → src/lib/api.ts
 - `CreateBookingResponse` --inherits--> `BookingConfirmation`  [EXTRACTED]
   src/lib/api.ts → src/lib/types.ts
-- `usePlatformLogout()` --indirect_call--> `platformLogout()`  [INFERRED]
-  src/features/platform/usePlatformSession.ts → src/lib/api.ts
 - `usePlatformSession()` --indirect_call--> `fetchPlatformSession()`  [INFERRED]
   src/features/platform/usePlatformSession.ts → src/lib/api.ts
 
