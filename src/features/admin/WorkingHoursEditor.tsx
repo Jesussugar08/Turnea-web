@@ -89,9 +89,10 @@ export function WorkingHoursEditor({ doctor, onClose }: WorkingHoursEditorProps)
       {blocks.map((block, index) => (
         <div
           key={index}
-          className="grid grid-cols-2 items-end gap-2 border-b border-border pb-2 sm:grid-cols-[minmax(0,1fr)_8.25rem_8.25rem_auto]"
+          // Between lg and xl the editor sits in a half column: the day gets its own row.
+          className="grid grid-cols-2 items-end gap-2 border-b border-border pb-2 sm:grid-cols-[minmax(0,1fr)_8.25rem_8.25rem_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1fr)_8.25rem_8.25rem_auto]"
         >
-          <label className="col-span-2 text-sm text-muted-foreground sm:col-span-1">
+          <label className="col-span-2 text-sm text-muted-foreground sm:col-span-1 lg:col-span-3 xl:col-span-1">
             {es.admin.hoursDay}
             <select
               className={`${inputClass} mt-1`}

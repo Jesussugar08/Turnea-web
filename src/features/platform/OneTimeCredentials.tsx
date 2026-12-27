@@ -47,7 +47,7 @@ export function OneTimeCredentials({
       <dl className="mt-3 divide-y divide-border">
         {rows.map((row) => (
           <div key={row.label} className="flex flex-wrap items-center gap-x-3 py-1.5">
-            <dt className="w-40 shrink-0 font-semibold">{row.label}</dt>
+            <dt className="w-full shrink-0 font-semibold sm:w-40">{row.label}</dt>
             <dd className="flex min-w-0 flex-1 items-center justify-between gap-x-3">
               <span
                 className={`min-w-0 break-all ${row.strong ? 'font-display text-2xl font-bold tracking-wide' : ''}`}

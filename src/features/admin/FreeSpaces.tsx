@@ -20,7 +20,7 @@ function Gap({
   onRegister?: () => void;
 }) {
   return (
-    <li className="grid grid-cols-[6.25rem_minmax(0,1fr)] gap-x-3 gap-y-2 py-2 sm:grid-cols-[6.25rem_minmax(0,1fr)_auto]">
+    <li className="grid grid-cols-[6.25rem_minmax(0,1fr)] gap-x-3 gap-y-2 py-2 sm:grid-cols-[6.25rem_minmax(0,1fr)_auto] lg:grid-cols-[6.25rem_minmax(0,1fr)] xl:grid-cols-[6.25rem_minmax(0,1fr)_auto]">
       <p className={gap.isNow ? 'pt-0.5 font-semibold text-primary' : 'text-2xl'}>
         {gap.isNow ? es.admin.freeNow : <TimeText value={formatTime(gap.startsAt, timezone)} />}
       </p>
@@ -39,7 +39,7 @@ function Gap({
         <Button
           variant="secondary"
           size="sm"
-          className="col-start-2 self-start justify-self-start sm:col-start-3"
+          className="col-start-2 self-start justify-self-start sm:col-start-3 lg:col-start-2 xl:col-start-3"
           onClick={onRegister}
         >
           {es.admin.walkInAdd}

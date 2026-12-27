@@ -277,14 +277,14 @@ export function BookingPage() {
               alt=""
               className="h-10 w-auto max-w-[50%] shrink-0 object-contain sm:h-12"
             />
-            <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
+            <span className="min-w-0 font-semibold leading-tight">{clinic.name}</span>
           </div>
         </header>
       ) : (
         <header className="bg-primary text-primary-foreground">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
             <Wordmark className="shrink-0 text-2xl" />
-            <span className="min-w-0 truncate font-semibold">{clinic.name}</span>
+            <span className="min-w-0 text-right font-semibold leading-tight">{clinic.name}</span>
           </div>
         </header>
       )}

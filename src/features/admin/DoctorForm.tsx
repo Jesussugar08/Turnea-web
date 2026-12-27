@@ -94,7 +94,7 @@ export function DoctorForm({ doctor, services, onDone, onCancel }: DoctorFormPro
             {choices.length === 0 ? (
               <p className="mt-1 text-muted-foreground">{t.noServicesYet}</p>
             ) : (
-              <div className="mt-1 grid gap-x-6 sm:grid-cols-2">
+              <div className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-6">
                 {choices.map((service) => (
                   <label
                     key={service.id}
@@ -113,7 +113,7 @@ export function DoctorForm({ doctor, services, onDone, onCancel }: DoctorFormPro
                       }
                       onBlur={field.onBlur}
                     />
-                    <span>
+                    <span className="min-w-0">
                       {service.name}
                       {!service.isActive && (
                         <span className="text-warning"> ({t.inactiveService})</span>

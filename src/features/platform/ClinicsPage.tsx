@@ -144,7 +144,7 @@ function ClinicRow({ clinic }: { clinic: PlatformClinic }) {
           </div>
         </div>
       ) : (
-        <div className="mt-2 flex flex-wrap gap-x-2">
+        <div className="-ml-3 mt-2 flex flex-wrap gap-x-2">
           {clinic.owner && (
             <Button
               size="sm"
@@ -234,7 +234,7 @@ export function ClinicsPage() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4">
         <PageHeader title={es.platform.clinicsTitle} hint={es.platform.clinicsHint} />
         <Link
           to="/plataforma/nueva"

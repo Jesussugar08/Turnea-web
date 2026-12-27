@@ -42,6 +42,7 @@
     @apply bg-background font-sans text-foreground antialiased;
     min-width: 320px;
     line-height: 1.5;
+    overflow-wrap: break-word; /* a long name breaks instead of leaving its box */
   }
 
   h1,
@@ -73,7 +74,7 @@
   }
 
   .input {
-    @apply min-h-12 w-full rounded-btn border border-input bg-card px-3.5 text-base text-foreground transition-colors duration-150 placeholder:text-muted-foreground;
+    @apply min-h-12 w-full min-w-0 rounded-btn border border-input bg-card px-3.5 text-base text-foreground transition-colors duration-150 placeholder:text-muted-foreground;
   }
 
   .input[aria-invalid='true'] {

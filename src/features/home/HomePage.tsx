@@ -35,7 +35,8 @@ export function HomePage() {
           </Link>
           <a
             href="#contacto"
-            className="inline-flex min-h-11 items-center rounded-btn bg-primary px-4 font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary-hover"
+            // Too wide for the smallest phones; the same button follows right below.
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-btn bg-primary px-4 max-[359px]:hidden font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary-hover"
           >
             {t.trial}
           </a>

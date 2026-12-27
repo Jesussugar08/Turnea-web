@@ -122,7 +122,7 @@ function BrandingForm({
         : null;
 
   return (
-    <div className="mt-4 grid gap-6 lg:grid-cols-2">
+    <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div className="flex flex-col gap-5">
         <div>
           <p className="font-semibold">{t.logoLabel}</p>
@@ -275,12 +275,12 @@ function BookingPreview({
       {logo ? (
         <div className="flex items-center gap-3 border-b-4 border-primary bg-card px-4 py-3">
           <img src={logo} alt="" className="h-10 w-auto max-w-[50%] shrink-0 object-contain" />
-          <span className="min-w-0 truncate font-semibold">{name}</span>
+          <span className="min-w-0 font-semibold leading-tight">{name}</span>
         </div>
       ) : (
         <div className="flex items-center justify-between gap-3 bg-primary px-4 py-3 text-primary-foreground">
           <Wordmark className="shrink-0 text-xl" />
-          <span className="min-w-0 truncate font-semibold">{name}</span>
+          <span className="min-w-0 text-right font-semibold leading-tight">{name}</span>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-3 p-4">
